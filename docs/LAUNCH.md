@@ -13,8 +13,8 @@
 ## حالة التشغيل الفعلية — 28 ديسمبر 2026
 
 - المصدر اجتاز GitHub Quality Gate: TypeScript، 265 اختباراً، وبناء الإنتاج وOrders وAssistant والويب المستقل.
-- مشروع Supabase مستقل: `cvrrxtguzzzsvdcsrjzr` في `eu-central-1`. طُبقت عليه 92 ترحيلاً SQL (90 من المصدر وترحيلان لتقوية الأمان والتخزين).
-- القاعدة تحتوي 73 جدولاً عاماً، وجميعها مفعّل عليها RLS. دوال SECURITY DEFINER لم تعد قابلة للتنفيذ من `anon`.
+- مشروع Supabase مستقل: `cvrrxtguzzzsvdcsrjzr` في `eu-central-1`. طُبقت عليه 93 ترحيلاً SQL (90 من المصدر وثلاثة ترحيلات لتقوية الأمان والتخزين).
+- القاعدة تحتوي 73 جدولاً عاماً، وجميعها مفعّل عليها RLS. دوال SECURITY DEFINER لم تعد قابلة للتنفيذ من `anon`، ودوال التريغر الداخلية الـ23 ليست RPC للمستخدمين.
 - Bucket الصور `product-images` موجود وخاص؛ القراءة والرفع والحذف تحكمها سياسات Storage.
 - مشروع Vercel `alnaqeep4trading-portal` أُنشئ في فريق `Aghbari Technologies`، وضُبط Node 22 وBun ومتغيرات Supabase العامة وبيئة PWA، ومنطقة الوظائف `fra1`.
 - لم ينجح النشر بعد: Vercel رفض الربط برسالة `You need to add a Login Connection to your github-limited account first`، وكانت محاولات Git deployment تنتهي بـ `git_info_fail`. لا توجد معاينة ناجحة أو نطاق مخصص حتى الآن.
