@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, useMemo, type ReactNode } from "react";
 
@@ -43,7 +44,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   const classified = useMemo(() => classifyAppError(error), [error]);
@@ -51,10 +52,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   useEffect(() => {
     void logError({
       message: `Root boundary: ${classified.kind}`,
-      stack: error?.stack,
+      stack: error instanceof Error ? error.stack : undefined,
       source: "react_error_boundary",
       meta: {
-        name: error?.name,
+        name: error instanceof Error ? error.name : typeof error,
         referenceId: classified.referenceId,
         kind: classified.kind,
         status: classified.status,
