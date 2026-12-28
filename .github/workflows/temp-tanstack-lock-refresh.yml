@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - fix/tanstack-start-xss-2026-102989
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: write
