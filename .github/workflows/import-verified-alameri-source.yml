@@ -1,0 +1,67 @@
+name: Import verified AlAmeri standalone source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-verified-alameri-source.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verified-alameri-source-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout empty destination repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Import the checksum-verified source release once
+        shell: bash
+        env:
+          SOURCE_RELEASE_URL: https://github.com/adnanabderab2016-sys/Aghbari-Public-Archives/releases/download/alameri-standalone-source-ef867936/alameri-standalone-source.zip
+          SOURCE_RELEASE_SHA256: 7f4866173f660b1ebb1cdc88b893d2d17155c330a61f646e59a79711ac352270
+          SOURCE_RELEASE_TAG: alameri-standalone-source-ef867936
+        run: |
+          set -euo pipefail
+
+          if [[ -f .source-imported.sha ]]; then
+            echo "Verified source was already imported: $(cat .source-imported.sha)"
+            exit 0
+          fi
+
+          curl --fail --location --retry 3 "$SOURCE_RELEASE_URL" -o "$RUNNER_TEMP/alameri-source.zip"
+          echo "$SOURCE_RELEASE_SHA256  $RUNNER_TEMP/alameri-source.zip" | sha256sum --check
+
+          mkdir -p "$RUNNER_TEMP/alameri-source"
+          unzip -q "$RUNNER_TEMP/alameri-source.zip" -d "$RUNNER_TEMP/alameri-source"
+
+          for required in package.json bun.lock vite.config.ts vercel.json src supabase; do
+            test -e "$RUNNER_TEMP/alameri-source/$required" || {
+              echo "Required application path is missing: $required"
+              exit 1
+            }
+          done
+
+          # Preserve this importer so a future push cannot overwrite its guard.
+          rsync -a "$RUNNER_TEMP/alameri-source/" ./ \
+            --exclude='.git' \
+            --exclude='.source-imported.sha' \
+            --exclude='.github/workflows/import-verified-alameri-source.yml'
+
+          printf '%s\n' "$SOURCE_RELEASE_TAG $SOURCE_RELEASE_SHA256" > .source-imported.sha
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import verified AlAmeri standalone application source"
+          git push origin HEAD:main
