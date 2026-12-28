@@ -55,7 +55,7 @@ jobs:
         run: node scripts/verify-admin-runtime-recovery.mjs
 
       - name: Unit and integration tests
-        run: bun test
+        run: bun run test
 
       - name: Production build
         run: bun run build
