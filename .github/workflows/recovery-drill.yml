@@ -1,0 +1,58 @@
+name: Recovery Drill
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recovery-drill
+  cancel-in-progress: false
+
+jobs:
+  backup-and-restore:
+    name: Backup and isolated restore verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SOURCE_DATABASE_URL: ${{ secrets.RECOVERY_SOURCE_DATABASE_URL }}
+      RESTORE_DATABASE_URL: ${{ secrets.RECOVERY_RESTORE_DATABASE_URL }}
+      RESTORE_DRILL_ACK: I_UNDERSTAND_THIS_IS_A_DISPOSABLE_TARGET
+      BACKUP_OUTPUT_DIR: recovery-artifacts
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate recovery secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${SOURCE_DATABASE_URL}" || { echo "Missing RECOVERY_SOURCE_DATABASE_URL" >&2; exit 1; }
+          test -n "${RESTORE_DATABASE_URL}" || { echo "Missing RECOVERY_RESTORE_DATABASE_URL" >&2; exit 1; }
+          test "${SOURCE_DATABASE_URL}" != "${RESTORE_DATABASE_URL}" || { echo "Source and restore targets must differ" >&2; exit 1; }
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Create verified backup
+        run: bash scripts/backup-database.sh
+
+      - name: Restore into isolated disposable target
+        shell: bash
+        run: |
+          set -euo pipefail
+          DUMP="$(find recovery-artifacts -maxdepth 1 -name '*.dump' -type f | head -n 1)"
+          test -n "${DUMP}"
+          bash scripts/restore-drill.sh "${DUMP}"
+
+      - name: Upload recovery proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovery-drill-${{ github.run_id }}
+          path: recovery-artifacts/
+          if-no-files-found: error
+          retention-days: 3
