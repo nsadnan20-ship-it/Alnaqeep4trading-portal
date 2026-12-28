@@ -1,26 +1,96 @@
-# AlAmeri-For-Trading
+# بوابة العامري للمواد الغذائية — AlAmeri Trading Portal
 
-اريد ان تنشئ لي تطبيق كامل ومكتمل بحسب المواصفات في ملف الاكسل المرفق مع الواجهات والاكواد ماعلي فقط الاشتراك  وتحميل التطبيق مع الكود القابل للتعديل
+تطبيق تجارة وإدارة متكامل باللغة العربية وواجهة RTL، مبني باستخدام **React 19 + TanStack Start + Vite + Nitro**، مع PostgreSQL/Supabase، ويدعم PWA وتطبيق Android/iOS عبر Capacitor.
 
-This project was built with [منصة التطوير](https://alamri.app).
+## المستودع ومصدر النسخة
 
-**Live app**: https://alamri.app
+- المستودع: https://github.com/nsadnan20-ship-it/Alnaqeep4trading-portal
+- الفرع التشغيلي: `main`
+- المصدر المستقل المستورد: `alameri-standalone-source-ef867936`
+- SHA-256 لحزمة المصدر: `7f4866173f660b1ebb1cdc88b893d2d17155c330a61f646e59a79711ac352270`
+- مصدر التطبيق الأصلي كان ضمن أرشيف العامري في `Aghbari-Public-Archives`.
+- يتضمن المستودع ملفات التطبيق، 90 ترحيلاً SQL، الاختبارات، أصول PWA وCapacitor؛ ولا يتضمن ملف قاعدة البيانات الاحتياطي أو ملفات `.env` أو مفاتيح التوقيع.
 
-## Build with منصة التطوير
+## المتطلبات
 
-Continue developing this project in the [منصة التطوير editor](https://alamri.app).
+- Node.js 22
+- Bun (يستخدم المستودع `bun.lock`)
 
-- **Ship faster**: describe what you want to build and منصة التطوير handles the code.
-- **Stay in sync**: every change made in منصة التطوير is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into منصة التطوير, ready for your next prompt.
+## التطوير والبناء
 
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```bash
+bun install --frozen-lockfile
+bun run dev
 ```
+
+الأوامر الأساسية:
+
+```bash
+bun run typecheck
+bun test
+bun run build
+bun run build:orders
+bun run build:assistant
+bun run build:standalone
+bun run verify:config
+bun run verify:independence
+```
+
+## إعداد البيئة
+
+انسخ `.env.example` إلى `.env` محليًا، أو أدخل القيم في Vercel Project Settings → Environment Variables. لا تضع أي أسرار في Git.
+
+### Supabase
+
+تحتاج الواجهة والمتصفح إلى:
+
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_PUBLISHABLE_KEY`
+
+ويحتاج الخادم إلى:
+
+- `SUPABASE_URL`
+- `SUPABASE_PUBLISHABLE_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY` — سر خادمي فقط، ممنوع وضعه في أي متغير يبدأ بـ `VITE_` أو إرساله للمتصفح.
+- `SUPABASE_PROJECT_ID`
+
+قاعدة المشروع لا تُختار تلقائيًا: يجب أن تشير هذه المتغيرات إلى مشروع Supabase مستقل تم التحقق منه، مع مراجعة RLS وبيانات Auth وStorage قبل توجيه التطبيق إليه. راجع [دليل الإطلاق المستقل](docs/LAUNCH.md).
+
+### خدمات اختيارية
+
+تحتاج ميزات الذكاء الاصطناعي والموصلات إلى تكوين مزود مستقل عند تشغيلها:
+
+- `AI_GATEWAY_URL`
+- `AI_GATEWAY_API_KEY` (عند اشتراطه من المزود)
+- `CONNECTOR_GATEWAY_URL`
+- `GITHUB_API_KEY` أو `GITHUB_PERSONAL_ACCESS_TOKEN` حسب تكامل GitHub المستخدم.
+
+إعدادات PWA والإصدار:
+
+- `VITE_PWA_PRODUCTION_HOSTS` — أسماء النطاقات المسموح لها بسلوك PWA في الإنتاج، مفصولة بفواصل.
+- `ANDROID_RELEASE_REPO`
+- `ANDROID_APK_URL`
+
+قيم المفاتيح والأسرار لا تُحفظ في ملفات المستودع. استخدم أقل صلاحيات لازمة، ودوّر المفاتيح القديمة التي سبق أن كانت في ملفات أو أنظمة عامة.
+
+## النشر على Vercel
+
+المشروع مجهّز بـ `vercel.json` وNitro لـ TanStack Start. إعدادات البناء المقترحة:
+
+- Framework Preset: **TanStack Start**
+- Root Directory: `.`
+- Node.js: **22.x**
+- Install Command: `bun install --frozen-lockfile`
+- Build Command: `bun run build`
+
+ابدأ ببيئة Preview مرتبطة بقاعدة Supabase اختبارية منفصلة. اختبر تسجيل الدخول والطلبات والمخزون والمالية والصلاحيات ورفع الصور قبل استخدام Production أو ربط النطاق. لا تغيّر DNS أو بيئة الإنتاج حتى تمر اختبارات القبول.
+
+## حالة الترحيل
+
+تم استيراد المصدر المستقل إلى هذا المستودع بعد التحقق من بصمة ZIP. كما نجح مسار التحقق السابق على المصدر الأصلي: فحص الأنواع، الاختبارات، بناء التطبيق والمنتجات الفرعية، اختبار مسارات الدخول، وفحص فهرس PostgreSQL الاحتياطي.
+
+**لم يُنفّذ استيراد قاعدة البيانات إلى Supabase ولم يُجرَ نشر Production أو ربط نطاق في هذه المرحلة.** يحتاج ذلك إلى صلاحية الحساب المالك لمشروع Supabase المصدر/الهدف، وربط GitHub بحساب Vercel المالك للمشروع. لا تستخدم ملف النسخة الاحتياطية كملف SQL ولا تستعده فوق قاعدة غير فارغة.
+
+## التوثيق
+
+راجع [دليل الإطلاق والترحيل الآمن](docs/LAUNCH.md) قبل إعداد قواعد البيانات أو نشر Production.
