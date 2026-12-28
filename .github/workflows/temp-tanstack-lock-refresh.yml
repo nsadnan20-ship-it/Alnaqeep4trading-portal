@@ -75,4 +75,5 @@ jobs:
           git add bun.lock
           git rm .github/workflows/temp-tanstack-lock-refresh.yml
           git commit -m "Refresh secure TanStack Start dependency lock"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          test -n "${GITHUB_HEAD_REF}"
+          git push origin "HEAD:refs/heads/${GITHUB_HEAD_REF}"
