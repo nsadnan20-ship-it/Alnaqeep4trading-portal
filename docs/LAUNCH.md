@@ -10,6 +10,20 @@
 - مشروع Supabase الذي سجلته نسخة التطبيق الأصلية: `luvnhgqwxqfkmnzncgtq`. هذا معرّف مصدر فقط وليس إثباتًا أن الحساب المتصل حاليًا يملك المشروع أو أن الاستعادة تمت.
 - اسم النطاق الظاهر في وثائق المصدر: `alamri.app`. لا تفترض أن حساب Vercel المتصل يملكه؛ تحقق من الملكية أولًا.
 
+## حالة التشغيل الفعلية — 28 ديسمبر 2026
+
+- المصدر اجتاز GitHub Quality Gate: TypeScript، 265 اختباراً، وبناء الإنتاج وOrders وAssistant والويب المستقل.
+- مشروع Supabase مستقل: `cvrrxtguzzzsvdcsrjzr` في `eu-central-1`. طُبقت عليه 92 ترحيلاً SQL (90 من المصدر وترحيلان لتقوية الأمان والتخزين).
+- القاعدة تحتوي 73 جدولاً عاماً، وجميعها مفعّل عليها RLS. دوال SECURITY DEFINER لم تعد قابلة للتنفيذ من `anon`.
+- Bucket الصور `product-images` موجود وخاص؛ القراءة والرفع والحذف تحكمها سياسات Storage.
+- مشروع Vercel `alnaqeep4trading-portal` أُنشئ في فريق `Aghbari Technologies`، وضُبط Node 22 وBun ومتغيرات Supabase العامة وبيئة PWA، ومنطقة الوظائف `fra1`.
+- لم ينجح النشر بعد: Vercel رفض الربط برسالة `You need to add a Login Connection to your github-limited account first`، وكانت محاولات Git deployment تنتهي بـ `git_info_fail`. لا توجد معاينة ناجحة أو نطاق مخصص حتى الآن.
+- لم تُستعد بيانات نسخة PostgreSQL الاحتياطية؛ جداول المنتجات والعملاء والطلبات لا تزال فارغة. تطبيق المخطط ليس استعادة للبيانات.
+- مفتاح `SUPABASE_SERVICE_ROLE_KEY` غير متاح عبر اتصال Supabase الحالي، ولذلك لم يُضف إلى Vercel. بعض عمليات الخادم الإدارية وتهيئة المالك تتطلبه، ولا يجوز استبداله بمفتاح Publishable.
+- النطاق `alamri.app` لم يُربط؛ حساب Vercel المتصل لا يظهر ملكية النطاق.
+
+**المطلوب قبل التشغيل للعملاء:** تفعيل GitHub Login Connection في حساب Vercel نفسه لحساب `nsadnan20-ship-it`، وإتاحة مفتاح Service Role من لوحة Supabase كقيمة Secret داخل Vercel، ثم استعادة ملف PostgreSQL إلى قاعدة Staging والتحقق من البيانات وAuth وStorage قبل توجيه Production.
+
 ## 1. حماية ملفات المصدر والنسخ
 
 ملف `alameri-for-trading_261214.backup` هو PostgreSQL custom-format dump من PostgreSQL 17.6، وحجمه نحو 4.8 MB. لا تضعه في هذا المستودع ولا ترفعه كملف عام؛ فقد يحتوي جداول مستخدمين وعملاء وطلبات وبيانات مالية.
