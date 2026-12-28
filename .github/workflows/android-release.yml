@@ -1,0 +1,185 @@
+name: Build Signed Release APK
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-production-release
+  cancel-in-progress: false
+
+env:
+  APK_ASSET_NAME: alamri-portal-release.apk
+  EXPECTED_PACKAGE: com.alamri.portal
+  EXPECTED_TARGET_SDK: "36"
+  EXPECTED_VERSION_CODE: "4"
+  EXPECTED_VERSION_NAME: "2.2.1"
+
+jobs:
+  build:
+    name: Release APK (com.alamri.portal)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
+          fetch-depth: 0
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.x"
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android 16 platform and verification tools
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Install locked application dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build web assets
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: bun run build:android
+
+      - name: Sync Capacitor (Android)
+        run: bunx --no-install cap sync android
+
+      - name: Verify shipped assets contain no Lovable references
+        shell: bash
+        run: |
+          set -euo pipefail
+          HITS="$(grep -ril "lovable" android/app/src/main/assets android/app/src/main/res android/app/src/main/AndroidManifest.xml || true)"
+          if [ -n "$HITS" ]; then
+            echo "::error::Lovable references found in shipped Android assets:"
+            echo "$HITS"
+            exit 1
+          fi
+
+      - name: Restore signing keystore from secrets
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          test -n "$ANDROID_KEYSTORE_BASE64" || {
+            echo "::error::ANDROID_KEYSTORE_BASE64 secret is missing"
+            exit 1
+          }
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/alamri-release.jks"
+
+      - name: Require complete release signing configuration
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            test -n "${!name}" || {
+              echo "::error::$name secret is missing"
+              exit 1
+            }
+          done
+
+      - name: Build signed release APK
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/alamri-release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x ./gradlew
+          ./gradlew clean assembleRelease --no-daemon
+
+      - name: Verify built APK before publication
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          test -f "$APK"
+          BT="$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)"
+          TOOLS="$ANDROID_HOME/build-tools/$BT"
+          "$TOOLS/apksigner" verify --print-certs --verbose "$APK" | tee /tmp/sign.txt
+          grep -q "Verified using v2 scheme (APK Signature Scheme v2): true" /tmp/sign.txt
+          "$TOOLS/aapt2" dump badging "$APK" | tee /tmp/badging.txt
+          grep -q "package: name='$EXPECTED_PACKAGE'" /tmp/badging.txt
+          grep -q "targetSdkVersion:'$EXPECTED_TARGET_SDK'" /tmp/badging.txt
+          grep -q "versionCode='$EXPECTED_VERSION_CODE'" /tmp/badging.txt
+          grep -q "versionName='$EXPECTED_VERSION_NAME'" /tmp/badging.txt
+          ! grep -q "application-debuggable" /tmp/badging.txt
+          sha256sum "$APK" | awk '{print $1}' | tee /tmp/built.sha256
+
+      - name: Rename APK to stable asset name
+        run: cp android/app/build/outputs/apk/release/app-release.apk "$APK_ASSET_NAME"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: alamri-portal-release-apk
+          path: ${{ env.APK_ASSET_NAME }}
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload web files
+        uses: actions/upload-artifact@v4
+        with:
+          name: alamri-web
+          path: dist/client
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish verified APK to production release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.EXPECTED_VERSION_NAME }}
+          name: بوابة العامري ${{ env.EXPECTED_VERSION_NAME }}
+          files: ${{ env.APK_ASSET_NAME }}
+          overwrite_files: true
+          make_latest: true
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify the published APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="v${EXPECTED_VERSION_NAME}"
+          test "$(gh release view --json tagName --jq '.tagName')" = "$TAG"
+          gh release download "$TAG" --pattern "$APK_ASSET_NAME" --output /tmp/client.apk --clobber
+          cmp --silent "$APK_ASSET_NAME" /tmp/client.apk
+          BT="$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)"
+          TOOLS="$ANDROID_HOME/build-tools/$BT"
+          "$TOOLS/apksigner" verify --verbose /tmp/client.apk
+          "$TOOLS/aapt2" dump badging /tmp/client.apk | tee /tmp/client-badging.txt
+          grep -q "package: name='$EXPECTED_PACKAGE'" /tmp/client-badging.txt
+          grep -q "targetSdkVersion:'$EXPECTED_TARGET_SDK'" /tmp/client-badging.txt
+          grep -q "versionCode='$EXPECTED_VERSION_CODE'" /tmp/client-badging.txt
+          grep -q "versionName='$EXPECTED_VERSION_NAME'" /tmp/client-badging.txt
+          ! grep -q "application-debuggable" /tmp/client-badging.txt
+
+      - name: Cleanup keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/alamri-release.jks"
