@@ -56,7 +56,7 @@ jobs:
           rsync -a "$RUNNER_TEMP/alameri-source/" ./ \
             --exclude='.git' \
             --exclude='.source-imported.sha' \
-            --exclude='.github/workflows/import-verified-alameri-source.yml'
+            --exclude='.github/workflows/**'
 
           printf '%s\n' "$SOURCE_RELEASE_TAG $SOURCE_RELEASE_SHA256" > .source-imported.sha
 
