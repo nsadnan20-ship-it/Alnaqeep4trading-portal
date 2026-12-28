@@ -1,0 +1,477 @@
+[
+  {
+    "file": "src/components/AdminGlobalSearch.tsx",
+    "name": "AdminGlobalSearch",
+    "kind": "app-component",
+    "usedBy": [
+      "src/routes/admin.ai.tsx",
+      "src/routes/admin.dev-ai.tsx",
+      "src/routes/admin.tsx"
+    ],
+    "usageCount": 3,
+    "shared": true
+  },
+  {
+    "file": "src/components/Can.tsx",
+    "name": "Can",
+    "kind": "app-component",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/Countdown.tsx",
+    "name": "Countdown",
+    "kind": "app-component",
+    "usedBy": [
+      "src/routes/_shop.tsx",
+      "src/routes/admin.catalog.tsx"
+    ],
+    "usageCount": 2,
+    "shared": true
+  },
+  {
+    "file": "src/components/InstallPrompt.tsx",
+    "name": "InstallPrompt",
+    "kind": "app-component",
+    "usedBy": [
+      "src/routes/_shop.tsx"
+    ],
+    "usageCount": 1,
+    "shared": false
+  },
+  {
+    "file": "src/components/LiquidityCommandCenter.tsx",
+    "name": "LiquidityCommandCenter",
+    "kind": "app-component",
+    "usedBy": [
+      "src/routes/admin.ai.executive.tsx"
+    ],
+    "usageCount": 1,
+    "shared": false
+  },
+  {
+    "file": "src/components/OrderProgress.tsx",
+    "name": "OrderProgress",
+    "kind": "app-component",
+    "usedBy": [
+      "src/routes/_shop.shop.order.$id.tsx",
+      "src/routes/_shop.shop.orders.tsx",
+      "src/routes/admin.order.$id.tsx",
+      "src/routes/admin.orders.tsx"
+    ],
+    "usageCount": 4,
+    "shared": true
+  },
+  {
+    "file": "src/components/SmartImage.tsx",
+    "name": "SmartImage",
+    "kind": "app-component",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/import/ImportRunner.tsx",
+    "name": "ImportRunner",
+    "kind": "app-component",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/accordion.tsx",
+    "name": "accordion",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/alert-dialog.tsx",
+    "name": "alert-dialog",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/alert.tsx",
+    "name": "alert",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/aspect-ratio.tsx",
+    "name": "aspect-ratio",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/avatar.tsx",
+    "name": "avatar",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/badge.tsx",
+    "name": "badge",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/breadcrumb.tsx",
+    "name": "breadcrumb",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/button.tsx",
+    "name": "button",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [
+      "src/components/ui/alert-dialog.tsx",
+      "src/components/ui/calendar.tsx",
+      "src/components/ui/carousel.tsx",
+      "src/components/ui/pagination.tsx",
+      "src/components/ui/sidebar.tsx",
+      "src/routes/admin.architecture.tsx"
+    ],
+    "usageCount": 6,
+    "shared": true
+  },
+  {
+    "file": "src/components/ui/calendar.tsx",
+    "name": "calendar",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/card.tsx",
+    "name": "card",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [
+      "src/routes/admin.architecture.tsx"
+    ],
+    "usageCount": 1,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/carousel.tsx",
+    "name": "carousel",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/chart.tsx",
+    "name": "chart",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/checkbox.tsx",
+    "name": "checkbox",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/collapsible.tsx",
+    "name": "collapsible",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/command.tsx",
+    "name": "command",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [
+      "src/components/AdminGlobalSearch.tsx"
+    ],
+    "usageCount": 1,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/context-menu.tsx",
+    "name": "context-menu",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/dialog.tsx",
+    "name": "dialog",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [
+      "src/components/ui/command.tsx"
+    ],
+    "usageCount": 1,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/drawer.tsx",
+    "name": "drawer",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/dropdown-menu.tsx",
+    "name": "dropdown-menu",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/form.tsx",
+    "name": "form",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/hover-card.tsx",
+    "name": "hover-card",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/input-otp.tsx",
+    "name": "input-otp",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/input.tsx",
+    "name": "input",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [
+      "src/components/ui/sidebar.tsx"
+    ],
+    "usageCount": 1,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/label.tsx",
+    "name": "label",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [
+      "src/components/ui/form.tsx"
+    ],
+    "usageCount": 1,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/menubar.tsx",
+    "name": "menubar",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/navigation-menu.tsx",
+    "name": "navigation-menu",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/pagination.tsx",
+    "name": "pagination",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/popover.tsx",
+    "name": "popover",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/progress.tsx",
+    "name": "progress",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/radio-group.tsx",
+    "name": "radio-group",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/resizable.tsx",
+    "name": "resizable",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/scroll-area.tsx",
+    "name": "scroll-area",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/select.tsx",
+    "name": "select",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/separator.tsx",
+    "name": "separator",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [
+      "src/components/ui/sidebar.tsx"
+    ],
+    "usageCount": 1,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/sheet.tsx",
+    "name": "sheet",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [
+      "src/components/ui/sidebar.tsx"
+    ],
+    "usageCount": 1,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/sidebar.tsx",
+    "name": "sidebar",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/skeleton.tsx",
+    "name": "skeleton",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [
+      "src/components/ui/sidebar.tsx"
+    ],
+    "usageCount": 1,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/slider.tsx",
+    "name": "slider",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/sonner.tsx",
+    "name": "sonner",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/switch.tsx",
+    "name": "switch",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/table.tsx",
+    "name": "table",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/tabs.tsx",
+    "name": "tabs",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/textarea.tsx",
+    "name": "textarea",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/toggle-group.tsx",
+    "name": "toggle-group",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [],
+    "usageCount": 0,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/toggle.tsx",
+    "name": "toggle",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [
+      "src/components/ui/toggle-group.tsx"
+    ],
+    "usageCount": 1,
+    "shared": false
+  },
+  {
+    "file": "src/components/ui/tooltip.tsx",
+    "name": "tooltip",
+    "kind": "ui-primitive (shadcn)",
+    "usedBy": [
+      "src/components/ui/sidebar.tsx"
+    ],
+    "usageCount": 1,
+    "shared": false
+  }
+]

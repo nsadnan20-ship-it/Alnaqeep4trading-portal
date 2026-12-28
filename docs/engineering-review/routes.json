@@ -1,0 +1,488 @@
+[
+  {
+    "file": "src/routes/__root.tsx",
+    "routeId": "__root",
+    "url": "(root layout)",
+    "layout": "root",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 172
+  },
+  {
+    "file": "src/routes/_shop.shop.cart.tsx",
+    "routeId": "/_shop/shop/cart",
+    "url": "/shop/cart",
+    "layout": "shop",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 230
+  },
+  {
+    "file": "src/routes/_shop.shop.category.$id.tsx",
+    "routeId": "/_shop/shop/category/$id",
+    "url": "/shop/category/$id",
+    "layout": "shop",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 157
+  },
+  {
+    "file": "src/routes/_shop.shop.index.tsx",
+    "routeId": "/_shop/shop/",
+    "url": "/shop",
+    "layout": "shop",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 294
+  },
+  {
+    "file": "src/routes/_shop.shop.notifications.tsx",
+    "routeId": "/_shop/shop/notifications",
+    "url": "/shop/notifications",
+    "layout": "shop",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 116
+  },
+  {
+    "file": "src/routes/_shop.shop.order.$id.tsx",
+    "routeId": "/_shop/shop/order/$id",
+    "url": "/shop/order/$id",
+    "layout": "shop",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 223
+  },
+  {
+    "file": "src/routes/_shop.shop.orders.tsx",
+    "routeId": "/_shop/shop/orders",
+    "url": "/shop/orders",
+    "layout": "shop",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 159
+  },
+  {
+    "file": "src/routes/_shop.shop.product.$id.tsx",
+    "routeId": "/_shop/shop/product/$id",
+    "url": "/shop/product/$id",
+    "layout": "shop",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 83
+  },
+  {
+    "file": "src/routes/_shop.shop.profile.tsx",
+    "routeId": "/_shop/shop/profile",
+    "url": "/shop/profile",
+    "layout": "shop",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 70
+  },
+  {
+    "file": "src/routes/_shop.shop.search.tsx",
+    "routeId": "/_shop/shop/search",
+    "url": "/shop/search",
+    "layout": "shop",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 66
+  },
+  {
+    "file": "src/routes/_shop.tsx",
+    "routeId": "/_shop",
+    "url": "/",
+    "layout": "shop",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 250
+  },
+  {
+    "file": "src/routes/admin.ai.alerts.tsx",
+    "routeId": "/admin/ai/alerts",
+    "url": "/admin/ai/alerts",
+    "layout": "admin",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 79
+  },
+  {
+    "file": "src/routes/admin.ai.assistant.tsx",
+    "routeId": "/admin/ai/assistant",
+    "url": "/admin/ai/assistant",
+    "layout": "admin",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 85
+  },
+  {
+    "file": "src/routes/admin.ai.executive.tsx",
+    "routeId": "/admin/ai/executive",
+    "url": "/admin/ai/executive",
+    "layout": "admin",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 1081
+  },
+  {
+    "file": "src/routes/admin.ai.index.tsx",
+    "routeId": "/admin/ai/",
+    "url": "/admin/ai",
+    "layout": "admin",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 216
+  },
+  {
+    "file": "src/routes/admin.ai.reports.tsx",
+    "routeId": "/admin/ai/reports",
+    "url": "/admin/ai/reports",
+    "layout": "admin",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 620
+  },
+  {
+    "file": "src/routes/admin.ai.stock-sync.tsx",
+    "routeId": "/admin/ai/stock-sync",
+    "url": "/admin/ai/stock-sync",
+    "layout": "admin",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 356
+  },
+  {
+    "file": "src/routes/admin.ai.sync.tsx",
+    "routeId": "/admin/ai/sync",
+    "url": "/admin/ai/sync",
+    "layout": "admin",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 460
+  },
+  {
+    "file": "src/routes/admin.ai.tasks.tsx",
+    "routeId": "/admin/ai/tasks",
+    "url": "/admin/ai/tasks",
+    "layout": "admin",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 89
+  },
+  {
+    "file": "src/routes/admin.ai.tsx",
+    "routeId": "/admin/ai",
+    "url": "/admin/ai",
+    "layout": "admin",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 69
+  },
+  {
+    "file": "src/routes/admin.appearance.tsx",
+    "routeId": "/admin/appearance",
+    "url": "/admin/appearance",
+    "layout": "admin",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 157
+  },
+  {
+    "file": "src/routes/admin.architecture.tsx",
+    "routeId": "/admin/architecture",
+    "url": "/admin/architecture",
+    "layout": "admin",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 79
+  },
+  {
+    "file": "src/routes/admin.audit.tsx",
+    "routeId": "/admin/audit",
+    "url": "/admin/audit",
+    "layout": "admin",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 101
+  },
+  {
+    "file": "src/routes/admin.catalog.tsx",
+    "routeId": "/admin/catalog",
+    "url": "/admin/catalog",
+    "layout": "admin",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 1124
+  },
+  {
+    "file": "src/routes/admin.customers.tsx",
+    "routeId": "/admin/customers",
+    "url": "/admin/customers",
+    "layout": "admin",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 395
+  },
+  {
+    "file": "src/routes/admin.dev-ai.audit.tsx",
+    "routeId": "/admin/dev-ai/audit",
+    "url": "/admin/dev-ai/audit",
+    "layout": "admin",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 48
+  },
+  {
+    "file": "src/routes/admin.dev-ai.index.tsx",
+    "routeId": "/admin/dev-ai/",
+    "url": "/admin/dev-ai",
+    "layout": "admin",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 210
+  },
+  {
+    "file": "src/routes/admin.dev-ai.patches.tsx",
+    "routeId": "/admin/dev-ai/patches",
+    "url": "/admin/dev-ai/patches",
+    "layout": "admin",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 235
+  },
+  {
+    "file": "src/routes/admin.dev-ai.settings.tsx",
+    "routeId": "/admin/dev-ai/settings",
+    "url": "/admin/dev-ai/settings",
+    "layout": "admin",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 107
+  },
+  {
+    "file": "src/routes/admin.dev-ai.tsx",
+    "routeId": "/admin/dev-ai",
+    "url": "/admin/dev-ai",
+    "layout": "admin",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 70
+  },
+  {
+    "file": "src/routes/admin.devices.tsx",
+    "routeId": "/admin/devices",
+    "url": "/admin/devices",
+    "layout": "admin",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 192
+  },
+  {
+    "file": "src/routes/admin.errors.tsx",
+    "routeId": "/admin/errors",
+    "url": "/admin/errors",
+    "layout": "admin",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 135
+  },
+  {
+    "file": "src/routes/admin.health.tsx",
+    "routeId": "/admin/health",
+    "url": "/admin/health",
+    "layout": "admin",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 186
+  },
+  {
+    "file": "src/routes/admin.images.tsx",
+    "routeId": "/admin/images",
+    "url": "/admin/images",
+    "layout": "admin",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 143
+  },
+  {
+    "file": "src/routes/admin.import-logs.tsx",
+    "routeId": "/admin/import-logs",
+    "url": "/admin/import-logs",
+    "layout": "admin",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 239
+  },
+  {
+    "file": "src/routes/admin.import.tsx",
+    "routeId": "/admin/import",
+    "url": "/admin/import",
+    "layout": "admin",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 209
+  },
+  {
+    "file": "src/routes/admin.index.tsx",
+    "routeId": "/admin/",
+    "url": "/admin",
+    "layout": "admin",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 70
+  },
+  {
+    "file": "src/routes/admin.invites.tsx",
+    "routeId": "/admin/invites",
+    "url": "/admin/invites",
+    "layout": "admin",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 52
+  },
+  {
+    "file": "src/routes/admin.notifications.tsx",
+    "routeId": "/admin/notifications",
+    "url": "/admin/notifications",
+    "layout": "admin",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 133
+  },
+  {
+    "file": "src/routes/admin.onyx.tsx",
+    "routeId": "/admin/onyx",
+    "url": "/admin/onyx",
+    "layout": "admin",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 256
+  },
+  {
+    "file": "src/routes/admin.order.$id.tsx",
+    "routeId": "/admin/order/$id",
+    "url": "/admin/order/$id",
+    "layout": "admin",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 296
+  },
+  {
+    "file": "src/routes/admin.orders.tsx",
+    "routeId": "/admin/orders",
+    "url": "/admin/orders",
+    "layout": "admin",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 141
+  },
+  {
+    "file": "src/routes/admin.reports.tsx",
+    "routeId": "/admin/reports",
+    "url": "/admin/reports",
+    "layout": "admin",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 160
+  },
+  {
+    "file": "src/routes/admin.settings.tsx",
+    "routeId": "/admin/settings",
+    "url": "/admin/settings",
+    "layout": "admin",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 655
+  },
+  {
+    "file": "src/routes/admin.tsx",
+    "routeId": "/admin",
+    "url": "/admin",
+    "layout": "admin",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 169
+  },
+  {
+    "file": "src/routes/admin.users.tsx",
+    "routeId": "/admin/users",
+    "url": "/admin/users",
+    "layout": "admin",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 232
+  },
+  {
+    "file": "src/routes/auth.tsx",
+    "routeId": "/auth",
+    "url": "/auth",
+    "layout": "root",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 127
+  },
+  {
+    "file": "src/routes/bootstrap-admin.tsx",
+    "routeId": "/bootstrap-admin",
+    "url": "/bootstrap-admin",
+    "layout": "root",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 65
+  },
+  {
+    "file": "src/routes/demo.tsx",
+    "routeId": "/demo",
+    "url": "/demo",
+    "layout": "root",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 346
+  },
+  {
+    "file": "src/routes/index.tsx",
+    "routeId": "/",
+    "url": "/",
+    "layout": "root",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 13
+  },
+  {
+    "file": "src/routes/join.$tier.tsx",
+    "routeId": "/join/$tier",
+    "url": "/join/$tier",
+    "layout": "root",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 109
+  },
+  {
+    "file": "src/routes/reset-password.tsx",
+    "routeId": "/reset-password",
+    "url": "/reset-password",
+    "layout": "root",
+    "hasHead": true,
+    "hasLoader": false,
+    "lines": 70
+  },
+  {
+    "file": "src/routes/setup-owner.tsx",
+    "routeId": "/setup-owner",
+    "url": "/setup-owner",
+    "layout": "root",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 40
+  },
+  {
+    "file": "src/routes/api/public/onyx.ingest.ts",
+    "routeId": "/api/public/onyx/ingest",
+    "url": "/api/public/onyx/ingest",
+    "layout": "api",
+    "hasHead": false,
+    "hasLoader": false,
+    "lines": 234
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "name": "smart-merchant-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Smart Merchant Assistant — منصة الذكاء والتحليل (منتج مستقل فوق Shared Core).",
+  "scripts": {
+    "dev": "VITE_PRODUCT=assistant vite dev --config apps/assistant/vite.config.ts",
+    "build": "VITE_PRODUCT=assistant vite build --config apps/assistant/vite.config.ts",
+    "preview": "VITE_PRODUCT=assistant vite preview --config apps/assistant/vite.config.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p apps/assistant/tsconfig.json --noEmit"
+  }
+}

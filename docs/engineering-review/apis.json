@@ -1,0 +1,264 @@
+{
+  "serverFunctions": [
+    {
+      "name": "bootstrapFirstAdmin",
+      "method": "POST",
+      "file": "src/lib/admin-bootstrap.functions.ts",
+      "authMiddleware": true,
+      "validation": "none",
+      "usedBy": [
+        "src/routes/bootstrap-admin.tsx"
+      ]
+    },
+    {
+      "name": "adminCreateCustomer",
+      "method": "POST",
+      "file": "src/lib/admin-create-customer.functions.ts",
+      "authMiddleware": true,
+      "validation": "zod",
+      "usedBy": [
+        "src/routes/admin.customers.tsx"
+      ]
+    },
+    {
+      "name": "askAiAssistant",
+      "method": "POST",
+      "file": "src/lib/ai-assistant.functions.ts",
+      "authMiddleware": true,
+      "validation": "zod",
+      "usedBy": [
+        "src/routes/admin.ai.assistant.tsx"
+      ]
+    },
+    {
+      "name": "createOwnerAdmin",
+      "method": "POST",
+      "file": "src/lib/create-owner-admin.functions.ts",
+      "authMiddleware": false,
+      "validation": "none",
+      "usedBy": [
+        "src/routes/setup-owner.tsx"
+      ]
+    },
+    {
+      "name": "listDevAiConversations",
+      "method": "GET",
+      "file": "src/lib/dev-ai.functions.ts",
+      "authMiddleware": true,
+      "validation": "zod",
+      "usedBy": [
+        "src/routes/admin.dev-ai.audit.tsx",
+        "src/routes/admin.dev-ai.index.tsx",
+        "src/routes/admin.dev-ai.patches.tsx",
+        "src/routes/admin.dev-ai.settings.tsx"
+      ]
+    },
+    {
+      "name": "getDevAiConversation",
+      "method": "POST",
+      "file": "src/lib/dev-ai.functions.ts",
+      "authMiddleware": true,
+      "validation": "zod",
+      "usedBy": [
+        "src/routes/admin.dev-ai.audit.tsx",
+        "src/routes/admin.dev-ai.index.tsx",
+        "src/routes/admin.dev-ai.patches.tsx",
+        "src/routes/admin.dev-ai.settings.tsx"
+      ]
+    },
+    {
+      "name": "createDevAiConversation",
+      "method": "POST",
+      "file": "src/lib/dev-ai.functions.ts",
+      "authMiddleware": true,
+      "validation": "zod",
+      "usedBy": [
+        "src/routes/admin.dev-ai.audit.tsx",
+        "src/routes/admin.dev-ai.index.tsx",
+        "src/routes/admin.dev-ai.patches.tsx",
+        "src/routes/admin.dev-ai.settings.tsx"
+      ]
+    },
+    {
+      "name": "deleteDevAiConversation",
+      "method": "POST",
+      "file": "src/lib/dev-ai.functions.ts",
+      "authMiddleware": true,
+      "validation": "zod",
+      "usedBy": [
+        "src/routes/admin.dev-ai.audit.tsx",
+        "src/routes/admin.dev-ai.index.tsx",
+        "src/routes/admin.dev-ai.patches.tsx",
+        "src/routes/admin.dev-ai.settings.tsx"
+      ]
+    },
+    {
+      "name": "chatDevAi",
+      "method": "POST",
+      "file": "src/lib/dev-ai.functions.ts",
+      "authMiddleware": true,
+      "validation": "zod",
+      "usedBy": [
+        "src/routes/admin.dev-ai.audit.tsx",
+        "src/routes/admin.dev-ai.index.tsx",
+        "src/routes/admin.dev-ai.patches.tsx",
+        "src/routes/admin.dev-ai.settings.tsx"
+      ]
+    },
+    {
+      "name": "listDevAiPatches",
+      "method": "GET",
+      "file": "src/lib/dev-ai.functions.ts",
+      "authMiddleware": true,
+      "validation": "zod",
+      "usedBy": [
+        "src/routes/admin.dev-ai.audit.tsx",
+        "src/routes/admin.dev-ai.index.tsx",
+        "src/routes/admin.dev-ai.patches.tsx",
+        "src/routes/admin.dev-ai.settings.tsx"
+      ]
+    },
+    {
+      "name": "proposeDevAiPatch",
+      "method": "POST",
+      "file": "src/lib/dev-ai.functions.ts",
+      "authMiddleware": true,
+      "validation": "zod",
+      "usedBy": [
+        "src/routes/admin.dev-ai.audit.tsx",
+        "src/routes/admin.dev-ai.index.tsx",
+        "src/routes/admin.dev-ai.patches.tsx",
+        "src/routes/admin.dev-ai.settings.tsx"
+      ]
+    },
+    {
+      "name": "decideDevAiPatch",
+      "method": "POST",
+      "file": "src/lib/dev-ai.functions.ts",
+      "authMiddleware": true,
+      "validation": "zod",
+      "usedBy": [
+        "src/routes/admin.dev-ai.audit.tsx",
+        "src/routes/admin.dev-ai.index.tsx",
+        "src/routes/admin.dev-ai.patches.tsx",
+        "src/routes/admin.dev-ai.settings.tsx"
+      ]
+    },
+    {
+      "name": "runDevAiPreflight",
+      "method": "POST",
+      "file": "src/lib/dev-ai.functions.ts",
+      "authMiddleware": true,
+      "validation": "zod",
+      "usedBy": [
+        "src/routes/admin.dev-ai.audit.tsx",
+        "src/routes/admin.dev-ai.index.tsx",
+        "src/routes/admin.dev-ai.patches.tsx",
+        "src/routes/admin.dev-ai.settings.tsx"
+      ]
+    },
+    {
+      "name": "createDevAiPullRequest",
+      "method": "POST",
+      "file": "src/lib/dev-ai.functions.ts",
+      "authMiddleware": true,
+      "validation": "zod",
+      "usedBy": [
+        "src/routes/admin.dev-ai.audit.tsx",
+        "src/routes/admin.dev-ai.index.tsx",
+        "src/routes/admin.dev-ai.patches.tsx",
+        "src/routes/admin.dev-ai.settings.tsx"
+      ]
+    },
+    {
+      "name": "getDevAiSettings",
+      "method": "GET",
+      "file": "src/lib/dev-ai.functions.ts",
+      "authMiddleware": true,
+      "validation": "zod",
+      "usedBy": [
+        "src/routes/admin.dev-ai.audit.tsx",
+        "src/routes/admin.dev-ai.index.tsx",
+        "src/routes/admin.dev-ai.patches.tsx",
+        "src/routes/admin.dev-ai.settings.tsx"
+      ]
+    },
+    {
+      "name": "saveDevAiSettings",
+      "method": "POST",
+      "file": "src/lib/dev-ai.functions.ts",
+      "authMiddleware": true,
+      "validation": "zod",
+      "usedBy": [
+        "src/routes/admin.dev-ai.audit.tsx",
+        "src/routes/admin.dev-ai.index.tsx",
+        "src/routes/admin.dev-ai.patches.tsx",
+        "src/routes/admin.dev-ai.settings.tsx"
+      ]
+    },
+    {
+      "name": "listDevAiAudit",
+      "method": "GET",
+      "file": "src/lib/dev-ai.functions.ts",
+      "authMiddleware": true,
+      "validation": "none",
+      "usedBy": [
+        "src/routes/admin.dev-ai.audit.tsx",
+        "src/routes/admin.dev-ai.index.tsx",
+        "src/routes/admin.dev-ai.patches.tsx",
+        "src/routes/admin.dev-ai.settings.tsx"
+      ]
+    },
+    {
+      "name": "generateDailyLiquidityDecisions",
+      "method": "POST",
+      "file": "src/lib/liquidity.functions.ts",
+      "authMiddleware": true,
+      "validation": "none",
+      "usedBy": [
+        "src/components/LiquidityCommandCenter.tsx"
+      ]
+    },
+    {
+      "name": "getLatestLiquidityDecisions",
+      "method": "GET",
+      "file": "src/lib/liquidity.functions.ts",
+      "authMiddleware": true,
+      "validation": "none",
+      "usedBy": [
+        "src/components/LiquidityCommandCenter.tsx"
+      ]
+    },
+    {
+      "name": "toggleOnyxEnabled",
+      "method": "POST",
+      "file": "src/lib/onyx-admin.functions.ts",
+      "authMiddleware": true,
+      "validation": "zod",
+      "usedBy": [
+        "src/routes/admin.onyx.tsx"
+      ]
+    },
+    {
+      "name": "rotateOnyxApiKey",
+      "method": "POST",
+      "file": "src/lib/onyx-admin.functions.ts",
+      "authMiddleware": true,
+      "validation": "none",
+      "usedBy": [
+        "src/routes/admin.onyx.tsx"
+      ]
+    }
+  ],
+  "httpRoutes": [
+    {
+      "path": "/api/public/onyx/ingest",
+      "file": "src/routes/api/public/onyx.ingest.ts",
+      "methods": [
+        "POST"
+      ],
+      "auth": "x-api-key hash (onyx_config)",
+      "public": true
+    }
+  ]
+}

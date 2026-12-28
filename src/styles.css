@@ -1,0 +1,431 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* الخط مستضاف محليًا: يلغي طلبات النطاقات الخارجية (DNS+TLS) عند الإقلاع على شبكات الهاتف. */
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/tajawal-400-ar.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/tajawal-400-lat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/tajawal-500-ar.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/tajawal-500-lat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/tajawal-700-ar.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/tajawal-700-lat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/tajawal-800-ar.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/tajawal-800-lat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+
+@theme inline {
+  --font-sans: "Tajawal", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-gold: var(--gold);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-brand-900: var(--brand-900);
+  --color-brand-700: var(--brand-700);
+  --color-brand-500: var(--brand-500);
+  --color-brand-300: var(--brand-300);
+  --color-brand-100: var(--brand-100);
+  --color-brand-50: var(--brand-50);
+  --shadow-soft: 0 6px 18px -12px oklch(0.45 0.07 214 / 0.35);
+  --shadow-card: 0 1px 6px -3px oklch(0.45 0.07 214 / 0.18);
+  --shadow-gold: 0 6px 20px -10px oklch(0.75 0.15 78 / 0.35);
+  --gradient-hero: linear-gradient(135deg, var(--brand-900) 0%, var(--brand-700) 55%, var(--brand-500) 100%);
+  --gradient-gold: linear-gradient(135deg, oklch(0.82 0.14 82) 0%, oklch(0.72 0.16 72) 100%);
+  --gradient-ivory: linear-gradient(180deg, var(--brand-50) 0%, oklch(0.975 0.008 214) 100%);
+  /* تدرّج الهوية المعتمد لرؤوس الجداول والعناوين — مركزي لكل الوحدات */
+  --gradient-header: linear-gradient(
+    100deg,
+    color-mix(in oklab, var(--brand-500) 26%, var(--card)) 0%,
+    color-mix(in oklab, var(--brand-300) 30%, var(--card)) 55%,
+    color-mix(in oklab, var(--brand-100) 60%, var(--card)) 100%
+  );
+  --gradient-header-strong: linear-gradient(
+    100deg,
+    var(--brand-900) 0%,
+    var(--brand-700) 55%,
+    var(--brand-500) 100%
+  );
+}
+
+:root {
+  --radius: 1rem;
+
+  /* ===== سُلَّم لون الهوية: التركوازي / الأزرق البترولي ===== */
+  --brand-900: oklch(0.36 0.062 214);
+  --brand-700: oklch(0.46 0.078 213);
+  --brand-500: oklch(0.60 0.093 215);
+  --brand-300: oklch(0.78 0.055 214);
+  --brand-100: oklch(0.93 0.024 214);
+  --brand-50: oklch(0.975 0.011 214);
+
+  --background: oklch(0.982 0.008 214);
+  --foreground: var(--brand-900);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--brand-900);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--brand-900);
+
+  --primary: var(--brand-700);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: var(--brand-100);
+  --secondary-foreground: var(--brand-900);
+  --muted: oklch(0.962 0.012 214);
+  --muted-foreground: oklch(0.53 0.03 214);
+  --accent: oklch(0.93 0.06 84);
+  --accent-foreground: oklch(0.38 0.09 68);
+  --destructive: oklch(0.6 0.24 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.915 0.014 214);
+  --input: oklch(0.945 0.014 214);
+  --ring: var(--brand-500);
+  --brand: var(--brand-700);
+  --brand-foreground: oklch(0.99 0 0);
+  --brand-mid: var(--brand-500);
+  --gold: oklch(0.72 0.16 72);
+  --gold-foreground: oklch(0.25 0.05 68);
+  --sidebar: oklch(0.985 0.009 214);
+  --sidebar-foreground: var(--brand-900);
+  --sidebar-primary: var(--brand-700);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: var(--brand-100);
+  --sidebar-accent-foreground: var(--brand-900);
+  --sidebar-border: oklch(0.915 0.014 214);
+  --sidebar-ring: var(--brand-500);
+}
+
+.dark {
+  --brand-900: oklch(0.28 0.045 214);
+  --brand-700: oklch(0.42 0.07 214);
+  --brand-500: oklch(0.62 0.095 214);
+  --brand-300: oklch(0.74 0.08 214);
+  --brand-100: oklch(0.34 0.05 214);
+  --brand-50: oklch(0.24 0.035 214);
+
+  --background: oklch(0.19 0.02 214);
+  --foreground: oklch(0.97 0.005 214);
+  --card: oklch(0.24 0.026 214);
+  --card-foreground: oklch(0.97 0.005 214);
+  --popover: oklch(0.24 0.026 214);
+  --popover-foreground: oklch(0.97 0.005 214);
+  --primary: var(--brand-500);
+  --primary-foreground: oklch(0.16 0.02 214);
+  --secondary: oklch(0.28 0.03 214);
+  --secondary-foreground: oklch(0.97 0.005 214);
+  --muted: oklch(0.28 0.03 214);
+  --muted-foreground: oklch(0.72 0.02 214);
+  --accent: oklch(0.35 0.06 75);
+  --accent-foreground: oklch(0.97 0 0);
+  --destructive: oklch(0.7 0.2 25);
+  --destructive-foreground: oklch(0.97 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: var(--brand-500);
+  --brand: var(--brand-500);
+  --brand-foreground: oklch(0.16 0.02 214);
+  --gold: oklch(0.78 0.16 70);
+  --sidebar: oklch(0.22 0.025 214);
+  --sidebar-foreground: oklch(0.97 0.005 214);
+  --sidebar-primary: var(--brand-500);
+  --sidebar-primary-foreground: oklch(0.16 0.02 214);
+  --sidebar-accent: oklch(0.28 0.03 214);
+  --sidebar-accent-foreground: oklch(0.97 0.005 214);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: var(--brand-500);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    font-family: var(--font-sans);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+@utility bg-hero-gradient {
+  background: var(--gradient-hero);
+}
+@utility bg-gold-gradient {
+  background: var(--gradient-gold);
+}
+@utility bg-ivory-gradient {
+  background: var(--gradient-ivory);
+}
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+@utility shadow-gold {
+  box-shadow: var(--shadow-gold);
+}
+@utility text-gold {
+  color: var(--gold);
+}
+@utility bg-gold {
+  background-color: var(--gold);
+}
+@utility border-gold {
+  border-color: var(--gold);
+}
+
+@keyframes marquee-rtl {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+@utility animate-marquee {
+  animation: marquee-rtl 30s linear infinite;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+@utility animate-shine {
+  animation: shine 3s ease-in-out infinite;
+}
+
+@keyframes soft-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.04); }
+}
+@utility animate-soft-pulse {
+  animation: soft-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes float-up {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@utility animate-float-up {
+  animation: float-up 0.4s ease-out both;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+
+
+/* توهّج زر «أضف للطلب» عند إدخال كمية — مؤشر بصري موجّه للعميل. */
+@keyframes add-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 55%, transparent),
+                0 0 12px color-mix(in oklab, var(--primary) 45%, transparent);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--primary) 0%, transparent),
+                0 0 22px color-mix(in oklab, var(--primary) 75%, transparent);
+    transform: scale(1.03);
+  }
+}
+@utility animate-add-glow {
+  animation: add-glow 1.4s ease-in-out infinite;
+}
+
+/* ============================================================
+   الهوية الطباعية المؤسسية (Typography & Hierarchy)
+   عناوين رئيسية بتدرّج كحلي بارز، رؤوس جداول بخلفية ناعمة،
+   وحقول إدخال بحدود نظيفة تتفاعل عند التركيز.
+   ============================================================ */
+@utility title-institutional {
+  background-image: linear-gradient(
+    100deg,
+    color-mix(in oklab, var(--foreground) 92%, var(--primary)),
+    color-mix(in oklab, var(--primary) 78%, var(--foreground))
+  );
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+@utility table-institutional {
+  & thead th {
+    background: var(--gradient-header);
+    color: var(--brand-900);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    border-bottom: 1px solid color-mix(in oklab, var(--primary) 22%, transparent);
+  }
+  & tbody tr:hover td {
+    background: color-mix(in oklab, var(--primary) 4%, transparent);
+  }
+}
+
+/* رؤوس الجداول داخل لوحة التحكم تأخذ التمييز نفسه تلقائيًا */
+.admin-shell table thead th {
+  background: var(--gradient-header);
+  color: var(--brand-900);
+  font-weight: 800;
+  border-bottom: 1px solid color-mix(in oklab, var(--primary) 18%, transparent);
+}
+
+.admin-shell h1,
+.admin-shell h2 {
+  letter-spacing: -0.01em;
+}
+
+
+.admin-shell input:focus-visible,
+.admin-shell select:focus-visible,
+.admin-shell textarea:focus-visible {
+  outline: none;
+  border-color: color-mix(in oklab, var(--primary) 60%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 18%, transparent);
+}
+
+/* ============================================================
+   النظام الهرمي للألوان (Color Hierarchy) — مركزي لكل الشاشات
+   ============================================================ */
+@utility text-brand-900 { color: var(--brand-900); }
+@utility text-brand-700 { color: var(--brand-700); }
+@utility text-brand-500 { color: var(--brand-500); }
+@utility bg-brand-50 { background-color: var(--brand-50); }
+@utility bg-brand-100 { background-color: var(--brand-100); }
+
+@utility heading-1 {
+  color: var(--brand-900);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+@utility heading-2 {
+  color: var(--brand-700);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+/* العناوين الرئيسية داخل أي شاشة تأخذ الدرجة الداكنة الغنية تلقائيًا */
+.admin-shell h1,
+.admin-shell h2 { color: var(--brand-900); }
+.admin-shell h3,
+.admin-shell h4 { color: var(--brand-700); }
+
+/* رؤوس الجداول في كل التطبيق — تدرّج الهوية الموحّد */
+table thead th,
+.admin-shell table thead th {
+  background: var(--gradient-header);
+  color: var(--brand-900);
+}
+
+/* ============================================================
+   العناوين ورؤوس البطاقات — تدرّج الهوية الموحّد
+   ============================================================ */
+@utility header-gradient {
+  background: var(--gradient-header);
+  color: var(--brand-900);
+  border: 1px solid color-mix(in oklab, var(--brand-500) 20%, transparent);
+  border-radius: var(--radius-md);
+  font-weight: 800;
+}
+@utility header-gradient-strong {
+  background: var(--gradient-header-strong);
+  color: var(--brand-foreground);
+  border-radius: var(--radius-md);
+  font-weight: 800;
+}
+
+/* تبسيط بصري: تقليل تداخل الإطارات والظلال وزيادة المساحات البيضاء */
+.admin-shell .rounded-2xl,
+.admin-shell .rounded-xl {
+  border-color: color-mix(in oklab, var(--brand-500) 16%, transparent);
+}
+.admin-shell .shadow-soft { box-shadow: var(--shadow-card); }
+.admin-shell section + section { margin-block-start: 0.25rem; }
+
+/* حقول الإدخال والأزرار الثانوية */
+.admin-shell input,
+.admin-shell select,
+.admin-shell textarea {
+  border-color: color-mix(in oklab, var(--brand-500) 22%, transparent);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.admin-shell input:hover,
+.admin-shell select:hover,
+.admin-shell textarea:hover {
+  border-color: color-mix(in oklab, var(--brand-500) 40%, transparent);
+}
+.admin-shell button:not([class*="bg-"]):hover {
+  background: color-mix(in oklab, var(--brand-500) 8%, transparent);
+}
+
+/* ============================================================
+   تدرّج موحّد لأسماء الحقول وحقول البيانات التابعة لها
+   (مستوحى من هوية «محرك الاستيراد الذكي») — يُعمَّم على كل الشاشات
+   ============================================================ */
+@utility field-label-gradient {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--brand-900);
+  background: var(--gradient-header);
+  border: 1px solid color-mix(in oklab, var(--brand-500) 22%, transparent);
+}
+
+@utility field-body {
+  & > * {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--brand-50) 85%, var(--card)) 0%,
+      var(--card) 100%
+    );
+    border-color: color-mix(in oklab, var(--brand-500) 22%, transparent);
+  }
+}
+
+/* رأس بطاقة موحّد لكل المربعات داخل لوحة التحكم */
+@utility card-header-gradient {
+  background: var(--gradient-header);
+  color: var(--brand-900);
+  font-weight: 800;
+  border-bottom: 1px solid color-mix(in oklab, var(--brand-500) 20%, transparent);
+}
+
+/* سطح مالي موحّد — يمنع الألوان المتفرقة داخل مركز البيانات المالي */
+@utility surface-brand {
+  background: linear-gradient(180deg, var(--brand-50) 0%, var(--card) 100%);
+  border: 1px solid color-mix(in oklab, var(--brand-500) 18%, transparent);
+}

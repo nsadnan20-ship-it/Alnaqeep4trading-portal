@@ -1,0 +1,151 @@
+[
+  {
+    "key": "system_admin",
+    "label": "مدير النظام",
+    "description": "صلاحيات كاملة بما فيها إدارة الأدوار الحساسة",
+    "permissions": [
+      "dashboard.view",
+      "products.view",
+      "products.create",
+      "products.edit",
+      "products.delete",
+      "prices.edit",
+      "stock.edit",
+      "orders.view",
+      "orders.manage",
+      "orders.export",
+      "customers.view",
+      "customers.manage",
+      "devices.manage",
+      "users.manage",
+      "invites.manage",
+      "reports.view",
+      "notifications.view",
+      "audit.view",
+      "errors.view",
+      "health.view",
+      "import.run",
+      "import.logs.view",
+      "images.optimize",
+      "settings.manage",
+      "appearance.manage",
+      "ai.view",
+      "ai.sync",
+      "devai.view",
+      "onyx.manage"
+    ],
+    "permissionCount": 29
+  },
+  {
+    "key": "admin",
+    "label": "مدير",
+    "description": "صلاحيات كاملة على لوحة التحكم",
+    "permissions": [
+      "dashboard.view",
+      "products.view",
+      "products.create",
+      "products.edit",
+      "products.delete",
+      "prices.edit",
+      "stock.edit",
+      "orders.view",
+      "orders.manage",
+      "orders.export",
+      "customers.view",
+      "customers.manage",
+      "devices.manage",
+      "users.manage",
+      "invites.manage",
+      "reports.view",
+      "notifications.view",
+      "audit.view",
+      "errors.view",
+      "health.view",
+      "import.run",
+      "import.logs.view",
+      "images.optimize",
+      "settings.manage",
+      "appearance.manage",
+      "ai.view",
+      "ai.sync",
+      "devai.view",
+      "onyx.manage"
+    ],
+    "permissionCount": 29
+  },
+  {
+    "key": "manager",
+    "label": "مشرف",
+    "description": "الأصناف والطلبات والتقارير",
+    "permissions": [
+      "dashboard.view",
+      "products.view",
+      "products.create",
+      "products.edit",
+      "products.delete",
+      "orders.view",
+      "orders.manage",
+      "orders.export",
+      "customers.view",
+      "reports.view",
+      "notifications.view",
+      "health.view",
+      "images.optimize"
+    ],
+    "permissionCount": 13
+  },
+  {
+    "key": "warehouse",
+    "label": "مخزن",
+    "description": "المخزون والأصناف والطلبات (عرض)",
+    "permissions": [
+      "dashboard.view",
+      "products.view",
+      "stock.edit",
+      "orders.view",
+      "customers.view",
+      "reports.view",
+      "notifications.view",
+      "health.view",
+      "images.optimize"
+    ],
+    "permissionCount": 9
+  },
+  {
+    "key": "accountant",
+    "label": "محاسب",
+    "description": "الطلبات والتقارير والتصدير",
+    "permissions": [
+      "dashboard.view",
+      "products.view",
+      "orders.view",
+      "orders.export",
+      "customers.view",
+      "reports.view",
+      "notifications.view",
+      "health.view",
+      "images.optimize"
+    ],
+    "permissionCount": 9
+  },
+  {
+    "key": "customer_manager",
+    "label": "مسؤول العملاء",
+    "description": "العملاء والمستخدمون وأجهزة العملاء",
+    "permissions": [
+      "dashboard.view",
+      "customers.view",
+      "customers.manage",
+      "devices.manage",
+      "users.manage"
+    ],
+    "permissionCount": 5
+  },
+  {
+    "key": "customer",
+    "label": "عميل",
+    "description": "بوابة العميل فقط — لا وصول للوحة التحكم",
+    "permissions": [],
+    "permissionCount": 0
+  }
+]

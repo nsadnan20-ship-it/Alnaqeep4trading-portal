@@ -1,0 +1,3914 @@
+[
+  {
+    "table": "admin_settings",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "nullable": false,
+        "default": "1"
+      },
+      {
+        "name": "whatsapp_number",
+        "type": "text",
+        "nullable": false,
+        "default": "''::text"
+      },
+      {
+        "name": "store_name",
+        "type": "text",
+        "nullable": false,
+        "default": "'محلات العامري'::text"
+      },
+      {
+        "name": "currency_code",
+        "type": "text",
+        "nullable": false,
+        "default": "'SAR'::text"
+      },
+      {
+        "name": "currency_symbol",
+        "type": "text",
+        "nullable": false,
+        "default": "'ر.س'::text"
+      },
+      {
+        "name": "currency_decimals",
+        "type": "integer",
+        "nullable": false,
+        "default": "2"
+      },
+      {
+        "name": "daily_offer",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "visibility_use_min_stock",
+        "type": "boolean",
+        "nullable": false,
+        "default": "false"
+      },
+      {
+        "name": "visibility_min_stock",
+        "type": "integer",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "visibility_use_whitelist",
+        "type": "boolean",
+        "nullable": false,
+        "default": "false"
+      },
+      {
+        "name": "low_stock_mode",
+        "type": "text",
+        "nullable": false,
+        "default": "'percent'::text"
+      },
+      {
+        "name": "low_stock_percent",
+        "type": "integer",
+        "nullable": false,
+        "default": "10"
+      },
+      {
+        "name": "low_stock_fixed",
+        "type": "integer",
+        "nullable": false,
+        "default": "5"
+      },
+      {
+        "name": "theme_preset",
+        "type": "text",
+        "nullable": false,
+        "default": "'current'::text"
+      },
+      {
+        "name": "theme_custom",
+        "type": "jsonb",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "subscription_owner_name",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "subscription_owner_email",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "workspace_name",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "subscription_plan",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      "admin_settings_pkey"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "settings admin write",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "auth read settings",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "ai_alerts",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "type",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "severity",
+        "type": "text",
+        "nullable": false,
+        "default": "'info'::text"
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "body",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "meta",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'{}'::jsonb"
+      },
+      {
+        "name": "resolved_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      "ai_alerts_pkey",
+      "ai_alerts_created_idx",
+      "idx_ai_alerts_open"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "ai_alerts_admin_all",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "ai_assistant_messages",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "role",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "content",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "user_id",
+        "references": "auth.users.id"
+      }
+    ],
+    "indexes": [
+      "ai_assistant_messages_pkey",
+      "ai_assistant_user_idx"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "ai_assistant_admin_all",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "ai_cashiers_snapshot",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "cashier_code",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "cashier_name",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "cashier_type",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "movement_date",
+        "type": "date",
+        "nullable": false,
+        "default": "'1970-01-01'::date"
+      },
+      {
+        "name": "sent",
+        "type": "numeric",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "received",
+        "type": "numeric",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "pending",
+        "type": "numeric",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "balance",
+        "type": "numeric",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "variance",
+        "type": "numeric",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "reference",
+        "type": "text",
+        "nullable": false,
+        "default": "''::text"
+      },
+      {
+        "name": "snapshot_date",
+        "type": "date",
+        "nullable": false,
+        "default": "CURRENT_DATE"
+      },
+      {
+        "name": "batch_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      "ai_cashiers_snapshot_pkey",
+      "idx_ai_cashiers_code",
+      "idx_ai_cashiers_date",
+      "ai_cashiers_snapshot_key"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "admins manage cashiers snapshot",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "ai_customer_receivables_snapshot",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "customer_code",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "customer_name",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "invoice_ref",
+        "type": "text",
+        "nullable": false,
+        "default": "''::text"
+      },
+      {
+        "name": "due_date",
+        "type": "date",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "amount",
+        "type": "numeric",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "snapshot_date",
+        "type": "date",
+        "nullable": false,
+        "default": "CURRENT_DATE"
+      },
+      {
+        "name": "batch_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      "ai_customer_receivables_snapshot_pkey",
+      "ai_receivables_customer_idx",
+      "ai_receivables_due_idx",
+      "ai_customer_receivables_snapshot_key",
+      "idx_ai_recv_due"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "ai_receivables_admin_all",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "ai_customers_snapshot",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "batch_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "code",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "phone",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "city",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "tier",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "batch_id",
+        "references": "ai_sync_batches.id"
+      }
+    ],
+    "indexes": [
+      "ai_customers_snapshot_pkey",
+      "ai_customers_code_idx",
+      "ai_customers_snapshot_code_key"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "ai_customers_admin_all",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "ai_products_snapshot",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "batch_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "sku",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "unit",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "category",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "price",
+        "type": "numeric",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "cost",
+        "type": "numeric",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "batch_id",
+        "references": "ai_sync_batches.id"
+      }
+    ],
+    "indexes": [
+      "ai_products_sku_idx",
+      "ai_products_batch_idx",
+      "ai_products_snapshot_pkey",
+      "ai_products_snapshot_sku_key",
+      "idx_ai_products_sku"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "ai_products_admin_all",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "ai_purchases_snapshot",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "batch_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "sku",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "purchase_date",
+        "type": "date",
+        "nullable": false,
+        "default": "'1970-01-01'::date"
+      },
+      {
+        "name": "quantity",
+        "type": "numeric",
+        "nullable": true,
+        "default": "0"
+      },
+      {
+        "name": "cost",
+        "type": "numeric",
+        "nullable": true,
+        "default": "0"
+      },
+      {
+        "name": "total",
+        "type": "numeric",
+        "nullable": true,
+        "default": "0"
+      },
+      {
+        "name": "supplier_code",
+        "type": "text",
+        "nullable": false,
+        "default": "''::text"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "batch_id",
+        "references": "ai_sync_batches.id"
+      }
+    ],
+    "indexes": [
+      "ai_purchases_snapshot_pkey",
+      "ai_purch_batch_idx",
+      "ai_purch_sku_date_idx",
+      "ai_purchases_snapshot_key",
+      "idx_ai_purchases_sku_date"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "ai_purch_admin_all",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "ai_sales_snapshot",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "batch_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "sku",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "sale_date",
+        "type": "date",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "quantity",
+        "type": "numeric",
+        "nullable": true,
+        "default": "0"
+      },
+      {
+        "name": "revenue",
+        "type": "numeric",
+        "nullable": true,
+        "default": "0"
+      },
+      {
+        "name": "customer_code",
+        "type": "text",
+        "nullable": false,
+        "default": "''::text"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "batch_id",
+        "references": "ai_sync_batches.id"
+      }
+    ],
+    "indexes": [
+      "ai_sales_snapshot_pkey",
+      "ai_sales_sku_date_idx",
+      "ai_sales_batch_idx",
+      "ai_sales_date_idx",
+      "ai_sales_snapshot_key",
+      "idx_ai_sales_sku_date"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "ai_sales_admin_all",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "ai_stock_latest_by_sku",
+    "rls": null,
+    "primaryKey": [],
+    "columns": [
+      {
+        "name": "sku",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "total_qty",
+        "type": "numeric",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "last_snapshot",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [],
+    "triggers": [],
+    "policies": []
+  },
+  {
+    "table": "ai_stock_movements_snapshot",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "batch_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "sku",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "movement_date",
+        "type": "date",
+        "nullable": false,
+        "default": "'1970-01-01'::date"
+      },
+      {
+        "name": "movement_type",
+        "type": "text",
+        "nullable": false,
+        "default": "''::text"
+      },
+      {
+        "name": "qty_in",
+        "type": "numeric",
+        "nullable": true,
+        "default": "0"
+      },
+      {
+        "name": "qty_out",
+        "type": "numeric",
+        "nullable": true,
+        "default": "0"
+      },
+      {
+        "name": "balance",
+        "type": "numeric",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "warehouse",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "reference",
+        "type": "text",
+        "nullable": false,
+        "default": "''::text"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "batch_id",
+        "references": "ai_sync_batches.id"
+      }
+    ],
+    "indexes": [
+      "ai_stock_movements_snapshot_pkey",
+      "ai_moves_batch_idx",
+      "ai_moves_sku_date_idx",
+      "ai_stock_movements_snapshot_key",
+      "idx_ai_movements_sku_date"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "ai_moves_admin_all",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "ai_stock_snapshot",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "batch_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "sku",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "warehouse",
+        "type": "text",
+        "nullable": false,
+        "default": "''::text"
+      },
+      {
+        "name": "quantity",
+        "type": "numeric",
+        "nullable": true,
+        "default": "0"
+      },
+      {
+        "name": "snapshot_date",
+        "type": "date",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "batch_id",
+        "references": "ai_sync_batches.id"
+      }
+    ],
+    "indexes": [
+      "ai_stock_snapshot_pkey",
+      "ai_stock_sku_idx",
+      "ai_stock_batch_idx",
+      "ai_stock_snapshot_key",
+      "idx_ai_stock_sku",
+      "idx_ai_stock_batch"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "ai_stock_admin_all",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "ai_supplier_obligations_snapshot",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "supplier_code",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "supplier_name",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "invoice_ref",
+        "type": "text",
+        "nullable": false,
+        "default": "''::text"
+      },
+      {
+        "name": "due_date",
+        "type": "date",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "amount",
+        "type": "numeric",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "snapshot_date",
+        "type": "date",
+        "nullable": false,
+        "default": "CURRENT_DATE"
+      },
+      {
+        "name": "batch_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      "ai_supplier_obligations_snapshot_key",
+      "ai_supplier_obligations_snapshot_pkey",
+      "idx_ai_supplier_obl_due",
+      "idx_ai_supplier_obl_supplier",
+      "idx_ai_oblig_due"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "admins manage supplier obligations",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "ai_sync_batches",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "uploaded_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "source",
+        "type": "text",
+        "nullable": false,
+        "default": "'onyx_pro'::text"
+      },
+      {
+        "name": "data_type",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "period_start",
+        "type": "date",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "period_end",
+        "type": "date",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "rows_count",
+        "type": "integer",
+        "nullable": true,
+        "default": "0"
+      },
+      {
+        "name": "notes",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "source_kind",
+        "type": "text",
+        "nullable": false,
+        "default": "'manual'::text"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "uploaded_by",
+        "references": "auth.users.id"
+      }
+    ],
+    "indexes": [
+      "ai_sync_batches_pkey"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "ai_batches_admin_all",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "ai_batches_uploader_select",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "ai_tasks",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "description",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "priority",
+        "type": "text",
+        "nullable": false,
+        "default": "'medium'::text"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false,
+        "default": "'pending'::text"
+      },
+      {
+        "name": "assigned_to",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "due_date",
+        "type": "date",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "source",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "meta",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'{}'::jsonb"
+      },
+      {
+        "name": "created_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "assigned_to",
+        "references": "auth.users.id"
+      },
+      {
+        "column": "created_by",
+        "references": "auth.users.id"
+      }
+    ],
+    "indexes": [
+      "ai_tasks_pkey",
+      "ai_tasks_status_idx",
+      "idx_ai_tasks_status"
+    ],
+    "triggers": [
+      "trg_ai_tasks_updated"
+    ],
+    "policies": [
+      {
+        "name": "ai_tasks_admin_all",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "audit_logs",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "actor_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "actor_name",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "action",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "entity",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "entity_id",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "meta",
+        "type": "jsonb",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "old_value",
+        "type": "jsonb",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "new_value",
+        "type": "jsonb",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "ip_address",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "user_agent",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "actor_id",
+        "references": "auth.users.id"
+      }
+    ],
+    "indexes": [
+      "audit_logs_pkey",
+      "audit_logs_created_at_idx",
+      "idx_audit_logs_created_at",
+      "idx_audit_logs_entity",
+      "idx_audit_logs_actor",
+      "idx_audit_logs_created"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "audit insert own",
+        "cmd": "INSERT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "audit read admin",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "categories",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "image_url",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "sort_order",
+        "type": "integer",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "parent_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "parent_id",
+        "references": "categories.id"
+      }
+    ],
+    "indexes": [
+      "categories_pkey",
+      "idx_categories_parent_id",
+      "categories_name_key",
+      "idx_categories_parent_sort"
+    ],
+    "triggers": [
+      "trg_audit_categories",
+      "trg_audit_categories",
+      "trg_audit_categories"
+    ],
+    "policies": [
+      {
+        "name": "catalog manage categories",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "auth read categories",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "dev_ai_audit",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "actor_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "action",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "entity",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "entity_id",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "meta",
+        "type": "jsonb",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "actor_id",
+        "references": "auth.users.id"
+      }
+    ],
+    "indexes": [
+      "dev_ai_audit_pkey",
+      "idx_dev_ai_audit_created"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "dev_ai_audit_admin_insert",
+        "cmd": "INSERT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "dev_ai_audit_admin_read",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "dev_ai_conversations",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "nullable": false,
+        "default": "'محادثة جديدة'::text"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "user_id",
+        "references": "auth.users.id"
+      }
+    ],
+    "indexes": [
+      "dev_ai_conversations_pkey"
+    ],
+    "triggers": [
+      "trg_dev_ai_conv_updated"
+    ],
+    "policies": [
+      {
+        "name": "dev_ai_conv_admin_all",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "dev_ai_messages",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "conversation_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "role",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "content",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "meta",
+        "type": "jsonb",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "conversation_id",
+        "references": "dev_ai_conversations.id"
+      }
+    ],
+    "indexes": [
+      "dev_ai_messages_pkey",
+      "idx_dev_ai_messages_conv"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "dev_ai_msg_admin_all",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "dev_ai_patches",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "conversation_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "description",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "files_touched",
+        "type": "jsonb",
+        "nullable": false,
+        "default": "'[]'::jsonb"
+      },
+      {
+        "name": "diff",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "risk_level",
+        "type": "text",
+        "nullable": false,
+        "default": "'low'::text"
+      },
+      {
+        "name": "category",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false,
+        "default": "'proposed'::text"
+      },
+      {
+        "name": "github_pr_url",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "github_pr_number",
+        "type": "integer",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "github_branch",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "tests_status",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "tests_output",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_by",
+        "type": "uuid",
+        "nullable": false,
+        "default": "'00000000-0000-0000-0000-000000000000'::uuid"
+      },
+      {
+        "name": "decided_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "decision_reason",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "decided_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "files_changes",
+        "type": "jsonb",
+        "nullable": false,
+        "default": "'[]'::jsonb"
+      },
+      {
+        "name": "execution_mode",
+        "type": "text",
+        "nullable": false,
+        "default": "'patch'::text"
+      },
+      {
+        "name": "commit_sha",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "test_results",
+        "type": "jsonb",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "safety_report",
+        "type": "jsonb",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "preflight_status",
+        "type": "text",
+        "nullable": false,
+        "default": "'pending'::text"
+      },
+      {
+        "name": "preflight_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "conversation_id",
+        "references": "dev_ai_conversations.id"
+      },
+      {
+        "column": "created_by",
+        "references": "auth.users.id"
+      },
+      {
+        "column": "decided_by",
+        "references": "auth.users.id"
+      }
+    ],
+    "indexes": [
+      "dev_ai_patches_pkey",
+      "idx_dev_ai_patches_status"
+    ],
+    "triggers": [
+      "trg_dev_ai_patches_updated"
+    ],
+    "policies": [
+      {
+        "name": "dev_ai_patches_admin_all",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "dev_ai_settings",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "nullable": false,
+        "default": "1"
+      },
+      {
+        "name": "github_owner",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "github_repo",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "github_default_branch",
+        "type": "text",
+        "nullable": true,
+        "default": "'main'::text"
+      },
+      {
+        "name": "auto_run_tests",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true"
+      },
+      {
+        "name": "require_approval",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true"
+      },
+      {
+        "name": "updated_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "updated_by",
+        "references": "auth.users.id"
+      }
+    ],
+    "indexes": [
+      "dev_ai_settings_pkey"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "dev_ai_settings_admin_all",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "device_change_requests",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "device_id",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "device_label",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "user_agent",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false,
+        "default": "'pending'::text"
+      },
+      {
+        "name": "decision_reason",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "decided_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "decided_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      "device_change_requests_pkey",
+      "device_change_requests_pending_uniq",
+      "device_change_requests_status_idx"
+    ],
+    "triggers": [
+      "device_change_requests_updated_at"
+    ],
+    "policies": [
+      {
+        "name": "own requests read",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "staff read requests",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "error_logs",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "level",
+        "type": "text",
+        "nullable": false,
+        "default": "'error'::text"
+      },
+      {
+        "name": "source",
+        "type": "text",
+        "nullable": false,
+        "default": "'client'::text"
+      },
+      {
+        "name": "message",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "stack",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "url",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "user_agent",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "meta",
+        "type": "jsonb",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "resolved",
+        "type": "boolean",
+        "nullable": false,
+        "default": "false"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      "error_logs_pkey",
+      "idx_error_logs_created_at",
+      "idx_error_logs_resolved",
+      "idx_error_logs_level",
+      "idx_error_logs_created"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "staff_can_read_errors",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "admins_can_update_errors",
+        "cmd": "UPDATE",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "system_admin_can_delete_errors",
+        "cmd": "DELETE",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "authenticated_can_report_errors",
+        "cmd": "INSERT",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "import_job_rows",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "bigint",
+        "nullable": false,
+        "default": "nextval('import_job_rows_id_seq'::regclass)"
+      },
+      {
+        "name": "job_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "row_index",
+        "type": "integer",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "kind",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "reason",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "raw",
+        "type": "jsonb",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "job_id",
+        "references": "import_jobs.id"
+      }
+    ],
+    "indexes": [
+      "import_job_rows_pkey",
+      "idx_import_job_rows_job"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "admins_read_import_job_rows",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "admins_insert_import_job_rows",
+        "cmd": "INSERT",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "import_jobs",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "source",
+        "type": "text",
+        "nullable": false,
+        "default": "'ui'::text"
+      },
+      {
+        "name": "table_name",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "file_name",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "file_size",
+        "type": "bigint",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "file_hash",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false,
+        "default": "'queued'::text"
+      },
+      {
+        "name": "mode",
+        "type": "text",
+        "nullable": false,
+        "default": "'apply'::text"
+      },
+      {
+        "name": "strict",
+        "type": "boolean",
+        "nullable": false,
+        "default": "false"
+      },
+      {
+        "name": "delete_missing",
+        "type": "boolean",
+        "nullable": false,
+        "default": "false"
+      },
+      {
+        "name": "chunk_size",
+        "type": "integer",
+        "nullable": false,
+        "default": "500"
+      },
+      {
+        "name": "started_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "finished_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "duration_ms",
+        "type": "integer",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "rows_read",
+        "type": "integer",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "rows_inserted",
+        "type": "integer",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "rows_updated",
+        "type": "integer",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "rows_skipped",
+        "type": "integer",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "rows_duplicated",
+        "type": "integer",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "rows_failed",
+        "type": "integer",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "resume_cursor",
+        "type": "integer",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "cancelled_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "error_summary",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "meta",
+        "type": "jsonb",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "user_id",
+        "references": "auth.users.id"
+      }
+    ],
+    "indexes": [
+      "import_jobs_pkey",
+      "idx_import_jobs_user",
+      "idx_import_jobs_table",
+      "idx_import_jobs_status",
+      "idx_import_jobs_created"
+    ],
+    "triggers": [
+      "trg_import_jobs_updated"
+    ],
+    "policies": [
+      {
+        "name": "admins_read_import_jobs",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "admins_write_import_jobs",
+        "cmd": "INSERT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "admins_update_import_jobs",
+        "cmd": "UPDATE",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "import_locks",
+    "rls": true,
+    "primaryKey": [
+      "table_name"
+    ],
+    "columns": [
+      {
+        "name": "table_name",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "job_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "locked_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "locked_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "job_id",
+        "references": "import_jobs.id"
+      }
+    ],
+    "indexes": [
+      "import_locks_pkey"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "admins_manage_import_locks",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "import_snapshots",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "job_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "table_name",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "rows_backed_up",
+        "type": "integer",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "payload",
+        "type": "jsonb",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "job_id",
+        "references": "import_jobs.id"
+      }
+    ],
+    "indexes": [
+      "import_snapshots_pkey",
+      "idx_import_snapshots_job"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "admins_read_import_snapshots",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "admins_write_import_snapshots",
+        "cmd": "INSERT",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "login_history",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "ip_address",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "user_agent",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "device",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "user_id",
+        "references": "auth.users.id"
+      }
+    ],
+    "indexes": [
+      "login_history_pkey",
+      "idx_login_history_user"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "insert own login",
+        "cmd": "INSERT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "own login history",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "notifications",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "audience",
+        "type": "text",
+        "nullable": false,
+        "default": "'user'::text"
+      },
+      {
+        "name": "tier",
+        "type": "USER-DEFINED",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "body",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "read_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "order_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "user_id",
+        "references": "auth.users.id"
+      },
+      {
+        "column": "created_by",
+        "references": "auth.users.id"
+      },
+      {
+        "column": "order_id",
+        "references": "orders.id"
+      }
+    ],
+    "indexes": [
+      "notifications_pkey",
+      "notifications_user_idx",
+      "notifications_audience_idx",
+      "notifications_order_id_idx",
+      "idx_notifications_user_created",
+      "idx_notifications_unread"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "notif read own or staff",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "notif staff insert",
+        "cmd": "INSERT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "notif update own or staff",
+        "cmd": "UPDATE",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "notif admin delete",
+        "cmd": "DELETE",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "offer_items",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "product_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "label",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "price",
+        "type": "numeric",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "sort_order",
+        "type": "integer",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "expires_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "product_id",
+        "references": "products.id"
+      }
+    ],
+    "indexes": [
+      "offer_items_pkey",
+      "idx_offer_items_sort"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "offer_items manage",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "offer_items read",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "onyx_config",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "enabled",
+        "type": "boolean",
+        "nullable": false,
+        "default": "false"
+      },
+      {
+        "name": "api_key_hash",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "last_rotated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "notes",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      "onyx_config_pkey"
+    ],
+    "triggers": [
+      "trg_onyx_config_updated"
+    ],
+    "policies": [
+      {
+        "name": "Admins manage onyx_config",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "onyx_sync_log",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "dataset",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "rows_received",
+        "type": "integer",
+        "nullable": true,
+        "default": "0"
+      },
+      {
+        "name": "rows_written",
+        "type": "integer",
+        "nullable": true,
+        "default": "0"
+      },
+      {
+        "name": "source_ip",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "error_message",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "meta",
+        "type": "jsonb",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      "onyx_sync_log_pkey"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "Admins view onyx_sync_log",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "order_items",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "order_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "product_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "product_name",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "quantity",
+        "type": "integer",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "unit_price",
+        "type": "numeric",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "subtotal",
+        "type": "numeric",
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "order_id",
+        "references": "orders.id"
+      },
+      {
+        "column": "product_id",
+        "references": "products.id"
+      }
+    ],
+    "indexes": [
+      "order_items_pkey",
+      "idx_order_items_order",
+      "idx_order_items_product"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "order_items read own or staff",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "order_items staff manage",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "insert own order items",
+        "cmd": "INSERT",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "order_status_history",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "order_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "status",
+        "type": "USER-DEFINED",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "note",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "changed_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "order_id",
+        "references": "orders.id"
+      },
+      {
+        "column": "changed_by",
+        "references": "auth.users.id"
+      }
+    ],
+    "indexes": [
+      "order_status_history_pkey",
+      "idx_order_history_order",
+      "idx_order_status_history_order"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "timeline read own or staff",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "timeline insert staff or owner",
+        "cmd": "INSERT",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "orders",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "order_number",
+        "type": "integer",
+        "nullable": false,
+        "default": "nextval('orders_order_number_seq'::regclass)"
+      },
+      {
+        "name": "status",
+        "type": "USER-DEFINED",
+        "nullable": false,
+        "default": "'pending'::order_status"
+      },
+      {
+        "name": "total",
+        "type": "numeric",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "tier",
+        "type": "USER-DEFINED",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "notes",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "order_code",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "deleted_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "rating",
+        "type": "smallint",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "feedback",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "rated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "cancel_reason",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "user_id",
+        "references": "auth.users.id"
+      },
+      {
+        "column": "user_id",
+        "references": "profiles.id"
+      }
+    ],
+    "indexes": [
+      "orders_pkey",
+      "idx_orders_user",
+      "idx_orders_status",
+      "idx_orders_created",
+      "idx_orders_user_created",
+      "idx_orders_status_created",
+      "idx_orders_order_number"
+    ],
+    "triggers": [
+      "trg_audit_orders",
+      "trg_log_order_status",
+      "trg_log_order_status",
+      "trg_notify_order_created",
+      "trg_notify_order_status",
+      "trg_set_order_code",
+      "upd_orders"
+    ],
+    "policies": [
+      {
+        "name": "own orders rate",
+        "cmd": "UPDATE",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "orders read own or staff",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "orders staff update",
+        "cmd": "UPDATE",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "orders admin delete",
+        "cmd": "DELETE",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "own orders insert",
+        "cmd": "INSERT",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "ownership_changes",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "changed_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "change_type",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "from_owner",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "to_owner",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "note",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "created_by",
+        "references": "auth.users.id"
+      }
+    ],
+    "indexes": [
+      "ownership_changes_pkey",
+      "ownership_changes_changed_at_idx"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "admins read ownership changes",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "admins write ownership changes",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "password_reset_requests",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "phone",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false,
+        "default": "'pending'::text"
+      },
+      {
+        "name": "handled_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "handled_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "handled_by",
+        "references": "auth.users.id"
+      }
+    ],
+    "indexes": [
+      "password_reset_requests_pkey",
+      "idx_pwreq_status"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "resets staff read",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "resets admin update",
+        "cmd": "UPDATE",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "anyone can request reset",
+        "cmd": "INSERT",
+        "roles": "{anon,authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "product_prices",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "product_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "tier",
+        "type": "USER-DEFINED",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "price",
+        "type": "numeric",
+        "nullable": false,
+        "default": "0"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "product_id",
+        "references": "products.id"
+      }
+    ],
+    "indexes": [
+      "product_prices_pkey",
+      "product_prices_product_id_tier_key",
+      "product_prices_product_tier_key",
+      "idx_product_prices_product_tier"
+    ],
+    "triggers": [
+      "trg_audit_product_prices",
+      "trg_audit_product_prices",
+      "trg_audit_product_prices"
+    ],
+    "policies": [
+      {
+        "name": "prices manage",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "user reads own tier price",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "products",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "description",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "image_url",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "category_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "stock",
+        "type": "integer",
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "unit",
+        "type": "text",
+        "nullable": true,
+        "default": "'قطعة'::text"
+      },
+      {
+        "name": "is_active",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true"
+      },
+      {
+        "name": "is_featured",
+        "type": "boolean",
+        "nullable": false,
+        "default": "false"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "low_stock_threshold",
+        "type": "integer",
+        "nullable": false,
+        "default": "5"
+      },
+      {
+        "name": "barcode",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "sku",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "deleted_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "is_customer_visible",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true"
+      },
+      {
+        "name": "stock_baseline",
+        "type": "integer",
+        "nullable": false,
+        "default": "0"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "category_id",
+        "references": "categories.id"
+      }
+    ],
+    "indexes": [
+      "products_pkey",
+      "products_sku_key",
+      "idx_products_category",
+      "idx_products_active",
+      "idx_products_barcode",
+      "idx_products_sku",
+      "idx_products_search",
+      "products_customer_visible_idx",
+      "idx_products_category_active",
+      "idx_products_active_featured",
+      "idx_products_updated_at",
+      "idx_products_stock"
+    ],
+    "triggers": [
+      "products_stock_baseline",
+      "products_stock_baseline",
+      "trg_audit_products",
+      "trg_audit_products",
+      "trg_audit_products",
+      "upd_products"
+    ],
+    "policies": [
+      {
+        "name": "catalog manage products",
+        "cmd": "INSERT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "catalog update products",
+        "cmd": "UPDATE",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "catalog delete products",
+        "cmd": "DELETE",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "auth read products",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "profiles",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "full_name",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "shop_name",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "phone",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "tier",
+        "type": "USER-DEFINED",
+        "nullable": false,
+        "default": "'retail'::customer_tier"
+      },
+      {
+        "name": "is_active",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "is_approved",
+        "type": "boolean",
+        "nullable": false,
+        "default": "true"
+      },
+      {
+        "name": "archived_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "id",
+        "references": "auth.users.id"
+      }
+    ],
+    "indexes": [
+      "profiles_pkey",
+      "profiles_phone_key",
+      "idx_profiles_phone",
+      "idx_profiles_tier_active"
+    ],
+    "triggers": [
+      "trg_audit_profile_sensitive",
+      "trg_block_profile_delete",
+      "upd_profiles"
+    ],
+    "policies": [
+      {
+        "name": "profiles read own or staff",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "profiles delete blocked",
+        "cmd": "DELETE",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "profiles update self",
+        "cmd": "UPDATE",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "profiles update by manager",
+        "cmd": "UPDATE",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "own profile insert",
+        "cmd": "INSERT",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "stock_sync_snapshots",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "created_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "rolled_back_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "rolled_back_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "summary",
+        "type": "jsonb",
+        "nullable": false,
+        "default": "'{}'::jsonb"
+      },
+      {
+        "name": "changes",
+        "type": "jsonb",
+        "nullable": false,
+        "default": "'[]'::jsonb"
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "created_by",
+        "references": "auth.users.id"
+      },
+      {
+        "column": "rolled_back_by",
+        "references": "auth.users.id"
+      }
+    ],
+    "indexes": [
+      "stock_sync_snapshots_pkey"
+    ],
+    "triggers": [],
+    "policies": [
+      {
+        "name": "admins_read_stock_sync_snapshots",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "admins_write_stock_sync_snapshots",
+        "cmd": "INSERT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "admins_update_stock_sync_snapshots",
+        "cmd": "UPDATE",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "user_devices",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "device_id",
+        "type": "text",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "device_label",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "user_agent",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "last_seen_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "foreignKeys": [],
+    "indexes": [
+      "user_devices_pkey",
+      "user_devices_user_id_key"
+    ],
+    "triggers": [
+      "user_devices_updated_at"
+    ],
+    "policies": [
+      {
+        "name": "own device read",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "staff read devices",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "admin delete devices",
+        "cmd": "DELETE",
+        "roles": "{authenticated}"
+      }
+    ]
+  },
+  {
+    "table": "user_roles",
+    "rls": true,
+    "primaryKey": [
+      "id"
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "gen_random_uuid()"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "role",
+        "type": "USER-DEFINED",
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "foreignKeys": [
+      {
+        "column": "user_id",
+        "references": "auth.users.id"
+      }
+    ],
+    "indexes": [
+      "user_roles_pkey",
+      "user_roles_user_id_role_key",
+      "idx_user_roles_user"
+    ],
+    "triggers": [
+      "trg_audit_user_roles",
+      "trg_audit_user_roles",
+      "trg_audit_user_roles",
+      "trg_guard_system_admin",
+      "trg_guard_system_admin",
+      "trg_guard_system_admin"
+    ],
+    "policies": [
+      {
+        "name": "user_roles admin manage",
+        "cmd": "ALL",
+        "roles": "{authenticated}"
+      },
+      {
+        "name": "read own roles",
+        "cmd": "SELECT",
+        "roles": "{authenticated}"
+      }
+    ]
+  }
+]

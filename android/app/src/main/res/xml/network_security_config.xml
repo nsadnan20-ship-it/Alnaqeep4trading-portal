@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  سياسة الشبكة لبوابة العامري الذكية:
+  - HTTPS إلزامي لكل الاتصالات (لا يُسمح بأي نص صريح cleartext).
+  - الاعتماد على مخزن شهادات النظام فقط، بدون شهادات مستخدم (يمنع اعتراض الحركة).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

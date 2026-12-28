@@ -1,0 +1,341 @@
+[
+  {
+    "key": "dashboard.view",
+    "label": "عرض الرئيسية",
+    "roles": [
+      "system_admin",
+      "admin",
+      "manager",
+      "warehouse",
+      "accountant",
+      "customer_manager"
+    ],
+    "pages": [
+      "/admin"
+    ]
+  },
+  {
+    "key": "products.view",
+    "label": "عرض الأصناف",
+    "roles": [
+      "system_admin",
+      "admin",
+      "manager",
+      "warehouse",
+      "accountant"
+    ],
+    "pages": [
+      "/admin/catalog"
+    ]
+  },
+  {
+    "key": "products.create",
+    "label": "إضافة صنف",
+    "roles": [
+      "system_admin",
+      "admin",
+      "manager"
+    ],
+    "pages": []
+  },
+  {
+    "key": "products.edit",
+    "label": "تعديل صنف",
+    "roles": [
+      "system_admin",
+      "admin",
+      "manager"
+    ],
+    "pages": []
+  },
+  {
+    "key": "products.delete",
+    "label": "حذف صنف",
+    "roles": [
+      "system_admin",
+      "admin",
+      "manager"
+    ],
+    "pages": []
+  },
+  {
+    "key": "prices.edit",
+    "label": "تعديل الأسعار",
+    "roles": [
+      "system_admin",
+      "admin"
+    ],
+    "pages": []
+  },
+  {
+    "key": "stock.edit",
+    "label": "تعديل المخزون",
+    "roles": [
+      "system_admin",
+      "admin",
+      "warehouse"
+    ],
+    "pages": []
+  },
+  {
+    "key": "orders.view",
+    "label": "عرض الطلبات",
+    "roles": [
+      "system_admin",
+      "admin",
+      "manager",
+      "warehouse",
+      "accountant"
+    ],
+    "pages": [
+      "/admin/orders",
+      "/admin/order/$id"
+    ]
+  },
+  {
+    "key": "orders.manage",
+    "label": "إدارة الطلبات (اعتماد/رفض)",
+    "roles": [
+      "system_admin",
+      "admin",
+      "manager"
+    ],
+    "pages": []
+  },
+  {
+    "key": "orders.export",
+    "label": "تصدير الطلبات",
+    "roles": [
+      "system_admin",
+      "admin",
+      "manager",
+      "accountant"
+    ],
+    "pages": []
+  },
+  {
+    "key": "customers.view",
+    "label": "عرض العملاء",
+    "roles": [
+      "system_admin",
+      "admin",
+      "manager",
+      "warehouse",
+      "accountant",
+      "customer_manager"
+    ],
+    "pages": [
+      "/admin/customers"
+    ]
+  },
+  {
+    "key": "customers.manage",
+    "label": "إدارة العملاء",
+    "roles": [
+      "system_admin",
+      "admin",
+      "customer_manager"
+    ],
+    "pages": []
+  },
+  {
+    "key": "devices.manage",
+    "label": "إدارة أجهزة العملاء",
+    "roles": [
+      "system_admin",
+      "admin",
+      "customer_manager"
+    ],
+    "pages": [
+      "/admin/devices"
+    ]
+  },
+  {
+    "key": "users.manage",
+    "label": "إدارة المستخدمين والصلاحيات",
+    "roles": [
+      "system_admin",
+      "admin",
+      "customer_manager"
+    ],
+    "pages": [
+      "/admin/users"
+    ]
+  },
+  {
+    "key": "invites.manage",
+    "label": "إدارة روابط الدعوة",
+    "roles": [
+      "system_admin",
+      "admin"
+    ],
+    "pages": [
+      "/admin/invites"
+    ]
+  },
+  {
+    "key": "reports.view",
+    "label": "عرض التقارير",
+    "roles": [
+      "system_admin",
+      "admin",
+      "manager",
+      "warehouse",
+      "accountant"
+    ],
+    "pages": [
+      "/admin/reports"
+    ]
+  },
+  {
+    "key": "notifications.view",
+    "label": "عرض الإشعارات",
+    "roles": [
+      "system_admin",
+      "admin",
+      "manager",
+      "warehouse",
+      "accountant"
+    ],
+    "pages": [
+      "/admin/notifications"
+    ]
+  },
+  {
+    "key": "audit.view",
+    "label": "عرض سجل العمليات",
+    "roles": [
+      "system_admin",
+      "admin"
+    ],
+    "pages": [
+      "/admin/audit"
+    ]
+  },
+  {
+    "key": "errors.view",
+    "label": "عرض سجل الأخطاء",
+    "roles": [
+      "system_admin",
+      "admin"
+    ],
+    "pages": [
+      "/admin/errors"
+    ]
+  },
+  {
+    "key": "health.view",
+    "label": "عرض صحة النظام",
+    "roles": [
+      "system_admin",
+      "admin",
+      "manager",
+      "warehouse",
+      "accountant"
+    ],
+    "pages": [
+      "/admin/health"
+    ]
+  },
+  {
+    "key": "import.run",
+    "label": "تشغيل الاستيراد",
+    "roles": [
+      "system_admin",
+      "admin"
+    ],
+    "pages": [
+      "/admin/import"
+    ]
+  },
+  {
+    "key": "import.logs.view",
+    "label": "عرض سجل الاستيراد",
+    "roles": [
+      "system_admin",
+      "admin"
+    ],
+    "pages": [
+      "/admin/import-logs"
+    ]
+  },
+  {
+    "key": "images.optimize",
+    "label": "تحسين الصور",
+    "roles": [
+      "system_admin",
+      "admin",
+      "manager",
+      "warehouse",
+      "accountant"
+    ],
+    "pages": [
+      "/admin/images"
+    ]
+  },
+  {
+    "key": "settings.manage",
+    "label": "إدارة الإعدادات",
+    "roles": [
+      "system_admin",
+      "admin"
+    ],
+    "pages": [
+      "/admin/settings",
+      "/admin/architecture"
+    ]
+  },
+  {
+    "key": "appearance.manage",
+    "label": "إدارة مظهر التطبيق",
+    "roles": [
+      "system_admin",
+      "admin"
+    ],
+    "pages": [
+      "/admin/appearance"
+    ]
+  },
+  {
+    "key": "ai.view",
+    "label": "عرض لوحة الذكاء الاصطناعي",
+    "roles": [
+      "system_admin",
+      "admin"
+    ],
+    "pages": [
+      "/admin/ai"
+    ]
+  },
+  {
+    "key": "ai.sync",
+    "label": "مزامنة بيانات الذكاء الاصطناعي",
+    "roles": [
+      "system_admin",
+      "admin"
+    ],
+    "pages": []
+  },
+  {
+    "key": "devai.view",
+    "label": "منصة مساعد المطور",
+    "roles": [
+      "system_admin",
+      "admin"
+    ],
+    "pages": [
+      "/admin/dev-ai"
+    ]
+  },
+  {
+    "key": "onyx.manage",
+    "label": "إدارة ربط Onyx",
+    "roles": [
+      "system_admin",
+      "admin"
+    ],
+    "pages": [
+      "/admin/onyx"
+    ]
+  }
+]

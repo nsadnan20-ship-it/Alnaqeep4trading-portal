@@ -1,0 +1,1 @@
+ALTER VIEW public.ai_stock_latest_by_sku SET (security_invoker = true);

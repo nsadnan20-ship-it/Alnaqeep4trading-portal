@@ -1,0 +1,131 @@
+[
+  {
+    "id": "auth",
+    "name": "المصادقة",
+    "files": [
+      "src/hooks/use-auth.tsx",
+      "src/routes/auth.tsx",
+      "src/lib/login-history.ts",
+      "src/lib/session-timeout.ts",
+      "src/lib/device-guard.ts",
+      "src/lib/device-id.ts"
+    ],
+    "notes": "هاتف→بريد مُركّب، أدوار من user_roles، ربط جهاز واحد، انتهاء الجلسة بالخمول"
+  },
+  {
+    "id": "onyx",
+    "name": "تكامل Onyx Pro",
+    "files": [
+      "src/routes/api/public/onyx.ingest.ts",
+      "src/lib/onyx-import.ts",
+      "src/lib/onyx-admin.functions.ts",
+      "src/routes/admin.onyx.tsx"
+    ],
+    "notes": "استقبال بيانات عبر مفتاح API + استيراد ملفات Excel/PDF/CSV"
+  },
+  {
+    "id": "ai",
+    "name": "الذكاء الاصطناعي",
+    "files": [
+      "src/lib/ai-assistant.functions.ts",
+      "src/lib/liquidity.functions.ts",
+      "src/lib/dev-ai.functions.ts"
+    ],
+    "notes": "منصة التطوير AI Gateway (Gemini) للمساعد وقرارات السيولة ومنصة المطور"
+  },
+  {
+    "id": "notifications",
+    "name": "الإشعارات",
+    "files": [
+      "src/routes/admin.notifications.tsx",
+      "src/routes/_shop.shop.notifications.tsx",
+      "src/lib/admin-alerts.ts"
+    ],
+    "notes": "جدول notifications + Realtime + صوت/إشعار سطح مكتب"
+  },
+  {
+    "id": "storage",
+    "name": "التخزين",
+    "files": [
+      "src/lib/image-optimize.ts",
+      "src/components/SmartImage.tsx"
+    ],
+    "notes": "رفع صور الأصناف والتصنيفات مع تحويل WebP/AVIF"
+  },
+  {
+    "id": "import",
+    "name": "محرك الاستيراد الموحّد",
+    "files": [
+      "src/lib/import-upsert.ts",
+      "src/components/import/ImportRunner.tsx",
+      "src/routes/admin.import.tsx",
+      "src/routes/admin.import-logs.tsx"
+    ],
+    "notes": "Idempotent upsert + import_jobs/import_job_rows/import_locks/import_snapshots"
+  },
+  {
+    "id": "export",
+    "name": "التصدير",
+    "files": [
+      "src/lib/order-excel.ts"
+    ],
+    "notes": "Excel بصيغة Onyx Pro، CSV و PDF (jspdf) في الإعدادات"
+  },
+  {
+    "id": "pwa",
+    "name": "PWA وService Worker",
+    "files": [
+      "src/lib/pwa.ts",
+      "public/sw.js",
+      "public/manifest.webmanifest",
+      "src/components/InstallPrompt.tsx"
+    ],
+    "notes": "Precache للأصول، تثبيت إجباري بثلاث مراحل"
+  },
+  {
+    "id": "sync",
+    "name": "المزامنة دون اتصال",
+    "files": [
+      "src/lib/order-outbox.ts"
+    ],
+    "notes": "طابور طلبات محلي يُفرَّغ عند عودة الاتصال"
+  },
+  {
+    "id": "errors",
+    "name": "مراقبة الأخطاء",
+    "files": [
+      "src/lib/error-logger.ts",
+      "src/lib/error-capture.ts",
+      "src/lib/منصة التطوير-error-reporting.ts",
+      "src/routes/admin.errors.tsx"
+    ],
+    "notes": "التقاط عام + جدول error_logs"
+  },
+  {
+    "id": "audit",
+    "name": "سجل العمليات",
+    "files": [
+      "src/lib/audit.ts",
+      "src/routes/admin.audit.tsx"
+    ],
+    "notes": "audit_logs مع old_value/new_value"
+  },
+  {
+    "id": "theme",
+    "name": "الهوية البصرية",
+    "files": [
+      "src/lib/theme.ts",
+      "src/routes/admin.appearance.tsx"
+    ],
+    "notes": "قوالب ألوان + تخصيص متغيرات CSS من admin_settings"
+  },
+  {
+    "id": "security-guards",
+    "name": "حراسات الواجهة",
+    "files": [
+      "src/lib/screen-guard.ts",
+      "src/lib/device-guard.ts"
+    ],
+    "notes": "منع الطباعة/اللقطات وربط الجهاز"
+  }
+]

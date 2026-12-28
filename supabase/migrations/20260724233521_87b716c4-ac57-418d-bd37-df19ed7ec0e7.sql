@@ -1,0 +1,1 @@
+CREATE POLICY ai_batches_uploader_select ON public.ai_sync_batches FOR SELECT TO authenticated USING (uploaded_by = auth.uid());

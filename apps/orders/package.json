@@ -1,0 +1,14 @@
+{
+  "name": "al-amri-orders",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Al-Amri Orders — منصة الطلبات B2B (منتج مستقل فوق Shared Core).",
+  "scripts": {
+    "dev": "VITE_PRODUCT=orders vite dev --config apps/orders/vite.config.ts",
+    "build": "VITE_PRODUCT=orders vite build --config apps/orders/vite.config.ts",
+    "preview": "VITE_PRODUCT=orders vite preview --config apps/orders/vite.config.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p apps/orders/tsconfig.json --noEmit"
+  }
+}

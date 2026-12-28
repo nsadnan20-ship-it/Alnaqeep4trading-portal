@@ -1,0 +1,596 @@
+[
+  {
+    "id": "dashboard",
+    "name": "الرئيسية",
+    "route": "/admin",
+    "module": "dashboard",
+    "description": "مؤشرات سريعة وروابط مختصرة لأقسام اللوحة",
+    "permission": "dashboard.view",
+    "actions": [
+      "view"
+    ],
+    "sidebar": true,
+    "order": 1,
+    "exact": true,
+    "meta": {
+      "dataSource": "Supabase (client)",
+      "tables": [
+        "orders",
+        "products",
+        "profiles",
+        "notifications"
+      ],
+      "components": [
+        "admin.index.tsx"
+      ],
+      "loadingState": "هيكل تحميل",
+      "errorState": "toast خطأ",
+      "emptyState": "بطاقات صفرية"
+    }
+  },
+  {
+    "id": "catalog",
+    "name": "إدارة الأصناف",
+    "route": "/admin/catalog",
+    "module": "catalog",
+    "description": "الأصناف والتصنيفات الرئيسية والفرعية والأسعار والمخزون والصور",
+    "permission": "products.view",
+    "actions": [
+      "view",
+      "create",
+      "edit",
+      "delete",
+      "export",
+      "import"
+    ],
+    "sidebar": true,
+    "order": 2,
+    "meta": {
+      "dataSource": "Supabase (client)",
+      "tables": [
+        "products",
+        "categories",
+        "product_prices"
+      ],
+      "apis": [
+        "storage:product-images"
+      ],
+      "components": [
+        "admin.catalog.tsx",
+        "SmartImage"
+      ],
+      "loadingState": "جارٍ التحميل",
+      "errorState": "toast خطأ",
+      "emptyState": "لا توجد أصناف"
+    }
+  },
+  {
+    "id": "import",
+    "name": "استيراد Excel",
+    "route": "/admin/import",
+    "module": "catalog",
+    "description": "محرك الاستيراد الموحّد (Idempotent) للأصناف والبيانات",
+    "permission": "import.run",
+    "actions": [
+      "view",
+      "import",
+      "run"
+    ],
+    "sidebar": true,
+    "order": 3,
+    "meta": {
+      "dataSource": "ملفات Excel/CSV/PDF",
+      "tables": [
+        "import_jobs",
+        "import_job_rows",
+        "import_locks",
+        "import_snapshots",
+        "products",
+        "categories",
+        "product_prices"
+      ],
+      "apis": [
+        "rpc:import_upsert_chunk",
+        "rpc:import_acquire_lock",
+        "rpc:import_job_finalize"
+      ],
+      "components": [
+        "components/import/ImportRunner.tsx",
+        "lib/import-upsert.ts"
+      ]
+    }
+  },
+  {
+    "id": "import-logs",
+    "name": "سجل الاستيراد",
+    "route": "/admin/import-logs",
+    "module": "catalog",
+    "description": "سجل مهام الاستيراد ونتائجها والصفوف المرفوضة",
+    "permission": "import.logs.view",
+    "actions": [
+      "view",
+      "export"
+    ],
+    "sidebar": true,
+    "order": 4,
+    "meta": {
+      "dataSource": "Supabase",
+      "tables": [
+        "import_jobs",
+        "import_job_rows"
+      ]
+    }
+  },
+  {
+    "id": "images",
+    "name": "تحسين الصور",
+    "route": "/admin/images",
+    "module": "catalog",
+    "description": "تحويل وضغط صور الأصناف تلقائيًا (WebP/AVIF)",
+    "permission": "images.optimize",
+    "actions": [
+      "view",
+      "run",
+      "optimize"
+    ],
+    "sidebar": true,
+    "order": 5,
+    "meta": {
+      "dataSource": "Supabase Storage",
+      "tables": [
+        "products",
+        "categories"
+      ],
+      "apis": [
+        "storage:product-images"
+      ],
+      "components": [
+        "lib/image-optimize.ts"
+      ]
+    }
+  },
+  {
+    "id": "orders",
+    "name": "الطلبات",
+    "route": "/admin/orders",
+    "module": "orders",
+    "description": "متابعة الطلبات عبر مراحلها واعتمادها أو رفضها وتصديرها",
+    "permission": "orders.view",
+    "actions": [
+      "view",
+      "edit",
+      "approve",
+      "reject",
+      "export"
+    ],
+    "sidebar": true,
+    "order": 6,
+    "badge": "pendingOrders",
+    "meta": {
+      "dataSource": "Supabase + Realtime",
+      "tables": [
+        "orders",
+        "order_items",
+        "order_status_history",
+        "notifications"
+      ],
+      "apis": [
+        "rpc:create_order"
+      ],
+      "components": [
+        "admin.orders.tsx",
+        "OrderProgress",
+        "lib/order-excel.ts"
+      ]
+    }
+  },
+  {
+    "id": "order-detail",
+    "name": "تفاصيل الطلب",
+    "route": "/admin/order/$id",
+    "module": "orders",
+    "description": "عرض الطلب وتفاصيل الأصناف والفاتورة وتصدير Onyx Pro",
+    "permission": "orders.view",
+    "actions": [
+      "view",
+      "edit",
+      "approve",
+      "reject",
+      "export"
+    ],
+    "sidebar": false,
+    "order": 7,
+    "meta": {
+      "dataSource": "Supabase",
+      "tables": [
+        "orders",
+        "order_items",
+        "order_status_history"
+      ],
+      "components": [
+        "admin.order.$id.tsx"
+      ]
+    }
+  },
+  {
+    "id": "customers",
+    "name": "العملاء",
+    "route": "/admin/customers",
+    "module": "customers",
+    "description": "حسابات العملاء واعتمادها وأرشفتها وإنشاء عملاء جدد",
+    "permission": "customers.view",
+    "actions": [
+      "view",
+      "create",
+      "edit",
+      "approve",
+      "reject"
+    ],
+    "sidebar": true,
+    "order": 8,
+    "meta": {
+      "dataSource": "Supabase",
+      "tables": [
+        "profiles",
+        "user_roles",
+        "orders"
+      ],
+      "apis": [
+        "rpc:archive_user",
+        "rpc:restore_user",
+        "admin-create-customer.functions.ts"
+      ]
+    }
+  },
+  {
+    "id": "devices",
+    "name": "إدارة أجهزة العملاء",
+    "route": "/admin/devices",
+    "module": "customers",
+    "description": "اعتماد أو رفض طلبات تغيير الجهاز وفك الارتباط",
+    "permission": "devices.manage",
+    "actions": [
+      "view",
+      "approve",
+      "reject",
+      "delete"
+    ],
+    "sidebar": true,
+    "order": 9,
+    "badge": "deviceRequests",
+    "meta": {
+      "dataSource": "Supabase",
+      "tables": [
+        "device_change_requests",
+        "user_devices"
+      ],
+      "apis": [
+        "rpc:decide_device_request",
+        "rpc:unbind_user_device"
+      ]
+    }
+  },
+  {
+    "id": "users",
+    "name": "المستخدمون والصلاحيات",
+    "route": "/admin/users",
+    "module": "users",
+    "description": "إدارة أدوار الفريق والصلاحيات",
+    "permission": "users.manage",
+    "actions": [
+      "view",
+      "create",
+      "edit",
+      "delete"
+    ],
+    "sidebar": true,
+    "order": 10,
+    "meta": {
+      "dataSource": "Supabase",
+      "tables": [
+        "profiles",
+        "user_roles"
+      ],
+      "apis": [
+        "rpc:has_role",
+        "rpc:is_admin_any"
+      ]
+    }
+  },
+  {
+    "id": "reports",
+    "name": "التقارير",
+    "route": "/admin/reports",
+    "module": "reports",
+    "description": "تقارير المبيعات والطلبات والعملاء والأصناف",
+    "permission": "reports.view",
+    "actions": [
+      "view",
+      "export"
+    ],
+    "sidebar": true,
+    "order": 11,
+    "meta": {
+      "dataSource": "Supabase",
+      "tables": [
+        "orders",
+        "order_items",
+        "products",
+        "profiles"
+      ]
+    }
+  },
+  {
+    "id": "notifications",
+    "name": "الإشعارات",
+    "route": "/admin/notifications",
+    "module": "reports",
+    "description": "إشعارات الإدارة وإرسال إشعارات للعملاء",
+    "permission": "notifications.view",
+    "actions": [
+      "view",
+      "create",
+      "edit"
+    ],
+    "sidebar": true,
+    "order": 12,
+    "badge": "unreadNotifications",
+    "meta": {
+      "dataSource": "Supabase + Realtime",
+      "tables": [
+        "notifications"
+      ]
+    }
+  },
+  {
+    "id": "audit",
+    "name": "سجل العمليات",
+    "route": "/admin/audit",
+    "module": "reports",
+    "description": "سجل تدقيق كامل للتغييرات الحساسة",
+    "permission": "audit.view",
+    "actions": [
+      "view",
+      "export"
+    ],
+    "sidebar": true,
+    "order": 13,
+    "meta": {
+      "dataSource": "Supabase",
+      "tables": [
+        "audit_logs"
+      ],
+      "components": [
+        "lib/audit.ts"
+      ]
+    }
+  },
+  {
+    "id": "errors",
+    "name": "سجل الأخطاء",
+    "route": "/admin/errors",
+    "module": "reports",
+    "description": "مراقبة أخطاء الواجهة والخادم ومعالجتها",
+    "permission": "errors.view",
+    "actions": [
+      "view",
+      "edit",
+      "delete"
+    ],
+    "sidebar": true,
+    "order": 14,
+    "meta": {
+      "dataSource": "Supabase",
+      "tables": [
+        "error_logs"
+      ],
+      "components": [
+        "lib/error-logger.ts",
+        "lib/error-capture.ts"
+      ]
+    }
+  },
+  {
+    "id": "health",
+    "name": "صحة النظام",
+    "route": "/admin/health",
+    "module": "reports",
+    "description": "فحوصات سلامة البيانات والبنية",
+    "permission": "health.view",
+    "actions": [
+      "view",
+      "run"
+    ],
+    "sidebar": true,
+    "order": 15,
+    "meta": {
+      "dataSource": "Supabase RPC",
+      "apis": [
+        "rpc:system_health_check",
+        "rpc:heal_missing_profiles"
+      ]
+    }
+  },
+  {
+    "id": "invites",
+    "name": "روابط الدعوة",
+    "route": "/admin/invites",
+    "module": "customers",
+    "description": "روابط تسجيل العملاء حسب الفئة",
+    "permission": "invites.manage",
+    "actions": [
+      "view",
+      "create"
+    ],
+    "sidebar": true,
+    "order": 16,
+    "meta": {
+      "dataSource": "ثابت + إعدادات",
+      "tables": [
+        "admin_settings"
+      ]
+    }
+  },
+  {
+    "id": "settings",
+    "name": "الإعدادات",
+    "route": "/admin/settings",
+    "module": "settings",
+    "description": "إعدادات المتجر والعملة والواتساب والملكية والاشتراك",
+    "permission": "settings.manage",
+    "actions": [
+      "view",
+      "edit",
+      "export"
+    ],
+    "sidebar": true,
+    "order": 17,
+    "meta": {
+      "dataSource": "Supabase",
+      "tables": [
+        "admin_settings",
+        "ownership_changes"
+      ]
+    }
+  },
+  {
+    "id": "appearance",
+    "name": "إعدادات مظهر التطبيق",
+    "route": "/admin/appearance",
+    "module": "settings",
+    "description": "قوالب الألوان والهوية البصرية",
+    "permission": "appearance.manage",
+    "actions": [
+      "view",
+      "edit"
+    ],
+    "sidebar": true,
+    "order": 18,
+    "meta": {
+      "dataSource": "Supabase",
+      "tables": [
+        "admin_settings"
+      ],
+      "components": [
+        "lib/theme.ts"
+      ]
+    }
+  },
+  {
+    "id": "ai",
+    "name": "الذكاء الاصطناعي",
+    "route": "/admin/ai",
+    "module": "ai",
+    "description": "لوحة الذكاء الاصطناعي: تقارير، تنبيهات، مهام، مساعد، سيولة",
+    "permission": "ai.view",
+    "actions": [
+      "view",
+      "sync",
+      "export"
+    ],
+    "sidebar": true,
+    "order": 19,
+    "meta": {
+      "dataSource": "جداول ai_* + منصة التطوير AI",
+      "tables": [
+        "ai_sync_batches",
+        "ai_products_snapshot",
+        "ai_stock_snapshot",
+        "ai_sales_snapshot",
+        "ai_purchases_snapshot",
+        "ai_stock_movements_snapshot",
+        "ai_supplier_obligations_snapshot",
+        "ai_customer_receivables_snapshot",
+        "ai_cashiers_snapshot",
+        "ai_alerts",
+        "ai_tasks",
+        "ai_assistant_messages"
+      ],
+      "apis": [
+        "ai-assistant.functions.ts",
+        "liquidity.functions.ts",
+        "rpc:ai_liquidity_kpis",
+        "rpc:ai_inventory_turnover"
+      ],
+      "components": [
+        "LiquidityCommandCenter"
+      ]
+    }
+  },
+  {
+    "id": "dev-ai",
+    "name": "مساعد المطور",
+    "route": "/admin/dev-ai",
+    "module": "ai",
+    "description": "منصة الذكاء الاصطناعي للمطور: مقترحات تعديل، فحص أمان، PRs",
+    "permission": "devai.view",
+    "actions": [
+      "view",
+      "create",
+      "approve",
+      "reject"
+    ],
+    "sidebar": true,
+    "order": 20,
+    "meta": {
+      "dataSource": "Supabase + GitHub",
+      "tables": [
+        "dev_ai_conversations",
+        "dev_ai_messages",
+        "dev_ai_patches",
+        "dev_ai_settings",
+        "dev_ai_audit"
+      ],
+      "apis": [
+        "dev-ai.functions.ts"
+      ]
+    }
+  },
+  {
+    "id": "onyx",
+    "name": "ربط Onyx",
+    "route": "/admin/onyx",
+    "module": "ai",
+    "description": "إعداد التكامل مع Onyx Pro ومتابعة سجل المزامنة",
+    "permission": "onyx.manage",
+    "actions": [
+      "view",
+      "edit",
+      "sync"
+    ],
+    "sidebar": true,
+    "order": 21,
+    "meta": {
+      "dataSource": "Onyx Pro",
+      "tables": [
+        "onyx_config",
+        "onyx_sync_log"
+      ],
+      "apis": [
+        "onyx-admin.functions.ts",
+        "/api/public/onyx"
+      ]
+    }
+  },
+  {
+    "id": "architecture",
+    "name": "معمارية النظام",
+    "route": "/admin/architecture",
+    "module": "settings",
+    "description": "توثيق تلقائي لهيكل النظام: الوحدات، الصفحات، الصلاحيات، الأدوار، الجداول والتكاملات",
+    "permission": "settings.manage",
+    "actions": [
+      "view",
+      "export"
+    ],
+    "sidebar": true,
+    "order": 22,
+    "meta": {
+      "dataSource": "سجل النظام داخل الكود",
+      "components": [
+        "lib/registry/*",
+        "admin.architecture.tsx"
+      ]
+    }
+  }
+]

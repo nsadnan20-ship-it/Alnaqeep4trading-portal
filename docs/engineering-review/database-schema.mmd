@@ -1,0 +1,516 @@
+erDiagram
+  admin_settings {
+    integer id
+    text whatsapp_number
+    text store_name
+    text currency_code
+    text currency_symbol
+    integer currency_decimals
+    text daily_offer
+    boolean visibility_use_min_stock
+    integer visibility_min_stock
+    boolean visibility_use_whitelist
+    text low_stock_mode
+    integer low_stock_percent
+    integer low_stock_fixed
+    text theme_preset
+    jsonb theme_custom
+    text subscription_owner_name
+    text subscription_owner_email
+    text workspace_name
+    text subscription_plan
+  }
+  ai_alerts {
+    uuid id
+    text type
+    text severity
+    text title
+    text body
+    jsonb meta
+    timestamp_with_time_zone resolved_at
+    timestamp_with_time_zone created_at
+  }
+  ai_assistant_messages {
+    uuid id
+    uuid user_id
+    text role
+    text content
+    timestamp_with_time_zone created_at
+  }
+  ai_cashiers_snapshot {
+    uuid id
+    text cashier_code
+    text cashier_name
+    text cashier_type
+    date movement_date
+    numeric sent
+    numeric received
+    numeric pending
+    numeric balance
+    numeric variance
+    text reference
+    date snapshot_date
+    uuid batch_id
+    timestamp_with_time_zone created_at
+  }
+  ai_customer_receivables_snapshot {
+    uuid id
+    text customer_code
+    text customer_name
+    text invoice_ref
+    date due_date
+    numeric amount
+    date snapshot_date
+    uuid batch_id
+    timestamp_with_time_zone created_at
+  }
+  ai_customers_snapshot {
+    uuid id
+    uuid batch_id
+    text code
+    text name
+    text phone
+    text city
+    text tier
+    timestamp_with_time_zone created_at
+  }
+  ai_products_snapshot {
+    uuid id
+    uuid batch_id
+    text sku
+    text name
+    text unit
+    text category
+    numeric price
+    numeric cost
+    timestamp_with_time_zone created_at
+  }
+  ai_purchases_snapshot {
+    uuid id
+    uuid batch_id
+    text sku
+    date purchase_date
+    numeric quantity
+    numeric cost
+    numeric total
+    text supplier_code
+    timestamp_with_time_zone created_at
+  }
+  ai_sales_snapshot {
+    uuid id
+    uuid batch_id
+    text sku
+    date sale_date
+    numeric quantity
+    numeric revenue
+    text customer_code
+    timestamp_with_time_zone created_at
+  }
+  ai_stock_latest_by_sku {
+    text sku
+    numeric total_qty
+    timestamp_with_time_zone last_snapshot
+  }
+  ai_stock_movements_snapshot {
+    uuid id
+    uuid batch_id
+    text sku
+    date movement_date
+    text movement_type
+    numeric qty_in
+    numeric qty_out
+    numeric balance
+    text warehouse
+    text reference
+    timestamp_with_time_zone created_at
+  }
+  ai_stock_snapshot {
+    uuid id
+    uuid batch_id
+    text sku
+    text warehouse
+    numeric quantity
+    date snapshot_date
+    timestamp_with_time_zone created_at
+  }
+  ai_supplier_obligations_snapshot {
+    uuid id
+    text supplier_code
+    text supplier_name
+    text invoice_ref
+    date due_date
+    numeric amount
+    date snapshot_date
+    uuid batch_id
+    timestamp_with_time_zone created_at
+  }
+  ai_sync_batches {
+    uuid id
+    uuid uploaded_by
+    text source
+    text data_type
+    date period_start
+    date period_end
+    integer rows_count
+    text notes
+    timestamp_with_time_zone created_at
+    text source_kind
+  }
+  ai_tasks {
+    uuid id
+    text title
+    text description
+    text priority
+    text status
+    uuid assigned_to
+    date due_date
+    text source
+    jsonb meta
+    uuid created_by
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone updated_at
+  }
+  audit_logs {
+    uuid id
+    uuid actor_id
+    text actor_name
+    text action
+    text entity
+    text entity_id
+    jsonb meta
+    timestamp_with_time_zone created_at
+    jsonb old_value
+    jsonb new_value
+    text ip_address
+    text user_agent
+  }
+  categories {
+    uuid id
+    text name
+    text image_url
+    integer sort_order
+    timestamp_with_time_zone created_at
+    uuid parent_id
+  }
+  dev_ai_audit {
+    uuid id
+    uuid actor_id
+    text action
+    text entity
+    text entity_id
+    jsonb meta
+    timestamp_with_time_zone created_at
+  }
+  dev_ai_conversations {
+    uuid id
+    uuid user_id
+    text title
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone updated_at
+  }
+  dev_ai_messages {
+    uuid id
+    uuid conversation_id
+    text role
+    text content
+    jsonb meta
+    timestamp_with_time_zone created_at
+  }
+  dev_ai_patches {
+    uuid id
+    uuid conversation_id
+    text title
+    text description
+    jsonb files_touched
+    text diff
+    text risk_level
+    text category
+    text status
+    text github_pr_url
+    integer github_pr_number
+    text github_branch
+    text tests_status
+    text tests_output
+    uuid created_by
+    uuid decided_by
+    text decision_reason
+    timestamp_with_time_zone decided_at
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone updated_at
+    jsonb files_changes
+    text execution_mode
+    text commit_sha
+    jsonb test_results
+    jsonb safety_report
+    text preflight_status
+    timestamp_with_time_zone preflight_at
+  }
+  dev_ai_settings {
+    integer id
+    text github_owner
+    text github_repo
+    text github_default_branch
+    boolean auto_run_tests
+    boolean require_approval
+    uuid updated_by
+    timestamp_with_time_zone updated_at
+  }
+  device_change_requests {
+    uuid id
+    uuid user_id
+    text device_id
+    text device_label
+    text user_agent
+    text status
+    text decision_reason
+    uuid decided_by
+    timestamp_with_time_zone decided_at
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone updated_at
+  }
+  error_logs {
+    uuid id
+    uuid user_id
+    text level
+    text source
+    text message
+    text stack
+    text url
+    text user_agent
+    jsonb meta
+    boolean resolved
+    timestamp_with_time_zone created_at
+  }
+  import_job_rows {
+    bigint id
+    uuid job_id
+    integer row_index
+    text kind
+    text reason
+    jsonb raw
+    timestamp_with_time_zone created_at
+  }
+  import_jobs {
+    uuid id
+    uuid user_id
+    text source
+    text table_name
+    text file_name
+    bigint file_size
+    text file_hash
+    text status
+    text mode
+    boolean strict
+    boolean delete_missing
+    integer chunk_size
+    timestamp_with_time_zone started_at
+    timestamp_with_time_zone finished_at
+    integer duration_ms
+    integer rows_read
+    integer rows_inserted
+    integer rows_updated
+    integer rows_skipped
+    integer rows_duplicated
+    integer rows_failed
+    integer resume_cursor
+    timestamp_with_time_zone cancelled_at
+    text error_summary
+    jsonb meta
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone updated_at
+  }
+  import_locks {
+    text table_name
+    uuid job_id
+    uuid locked_by
+    timestamp_with_time_zone locked_at
+  }
+  import_snapshots {
+    uuid id
+    uuid job_id
+    text table_name
+    integer rows_backed_up
+    jsonb payload
+    timestamp_with_time_zone created_at
+  }
+  login_history {
+    uuid id
+    uuid user_id
+    text ip_address
+    text user_agent
+    text device
+    timestamp_with_time_zone created_at
+  }
+  notifications {
+    uuid id
+    uuid user_id
+    text audience
+    USER_DEFINED tier
+    text title
+    text body
+    timestamp_with_time_zone read_at
+    uuid created_by
+    timestamp_with_time_zone created_at
+    uuid order_id
+  }
+  offer_items {
+    uuid id
+    uuid product_id
+    text label
+    numeric price
+    integer sort_order
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone expires_at
+  }
+  onyx_config {
+    uuid id
+    boolean enabled
+    text api_key_hash
+    timestamp_with_time_zone last_rotated_at
+    text notes
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone updated_at
+  }
+  onyx_sync_log {
+    uuid id
+    text dataset
+    text status
+    integer rows_received
+    integer rows_written
+    text source_ip
+    text error_message
+    jsonb meta
+    timestamp_with_time_zone created_at
+  }
+  order_items {
+    uuid id
+    uuid order_id
+    uuid product_id
+    text product_name
+    integer quantity
+    numeric unit_price
+    numeric subtotal
+  }
+  order_status_history {
+    uuid id
+    uuid order_id
+    USER_DEFINED status
+    text note
+    uuid changed_by
+    timestamp_with_time_zone created_at
+  }
+  orders {
+    uuid id
+    uuid user_id
+    integer order_number
+    USER_DEFINED status
+    numeric total
+    USER_DEFINED tier
+    text notes
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone updated_at
+    text order_code
+    timestamp_with_time_zone deleted_at
+    smallint rating
+    text feedback
+    timestamp_with_time_zone rated_at
+    text cancel_reason
+  }
+  ownership_changes {
+    uuid id
+    timestamp_with_time_zone changed_at
+    text change_type
+    text from_owner
+    text to_owner
+    text note
+    uuid created_by
+  }
+  password_reset_requests {
+    uuid id
+    text phone
+    text status
+    uuid handled_by
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone handled_at
+  }
+  product_prices {
+    uuid id
+    uuid product_id
+    USER_DEFINED tier
+    numeric price
+  }
+  products {
+    uuid id
+    text name
+    text description
+    text image_url
+    uuid category_id
+    integer stock
+    text unit
+    boolean is_active
+    boolean is_featured
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone updated_at
+    integer low_stock_threshold
+    text barcode
+    text sku
+    timestamp_with_time_zone deleted_at
+    boolean is_customer_visible
+    integer stock_baseline
+  }
+  profiles {
+    uuid id
+    text full_name
+    text shop_name
+    text phone
+    USER_DEFINED tier
+    boolean is_active
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone updated_at
+    boolean is_approved
+    timestamp_with_time_zone archived_at
+  }
+  stock_sync_snapshots {
+    uuid id
+    uuid created_by
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone rolled_back_at
+    uuid rolled_back_by
+    jsonb summary
+    jsonb changes
+  }
+  user_devices {
+    uuid id
+    uuid user_id
+    text device_id
+    text device_label
+    text user_agent
+    timestamp_with_time_zone last_seen_at
+    timestamp_with_time_zone created_at
+    timestamp_with_time_zone updated_at
+  }
+  user_roles {
+    uuid id
+    uuid user_id
+    USER_DEFINED role
+  }
+  categories ||--o{ products : "category_id"
+  products ||--o{ product_prices : "product_id"
+  orders ||--o{ order_items : "order_id"
+  products ||--o{ order_items : "product_id"
+  orders ||--o{ order_status_history : "order_id"
+  products ||--o{ offer_items : "product_id"
+  orders ||--o{ notifications : "order_id"
+  ai_sync_batches ||--o{ ai_stock_movements_snapshot : "batch_id"
+  ai_sync_batches ||--o{ ai_purchases_snapshot : "batch_id"
+  profiles ||--o{ orders : "user_id"
+  categories ||--o{ categories : "parent_id"
+  ai_sync_batches ||--o{ ai_products_snapshot : "batch_id"
+  ai_sync_batches ||--o{ ai_stock_snapshot : "batch_id"
+  ai_sync_batches ||--o{ ai_sales_snapshot : "batch_id"
+  ai_sync_batches ||--o{ ai_customers_snapshot : "batch_id"
+  dev_ai_conversations ||--o{ dev_ai_messages : "conversation_id"
+  dev_ai_conversations ||--o{ dev_ai_patches : "conversation_id"
+  import_jobs ||--o{ import_job_rows : "job_id"
+  import_jobs ||--o{ import_locks : "job_id"
+  import_jobs ||--o{ import_snapshots : "job_id"
