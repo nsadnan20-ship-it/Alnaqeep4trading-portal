@@ -35,3 +35,4 @@ dist-ssr
 *.jks
 *.keystore
 keystore.properties
+.env
